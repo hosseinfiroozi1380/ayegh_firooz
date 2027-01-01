@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>
+  try {
+   const darkMode = localStorage.getItem("dashboard-theme") === "dark";
+   document.documentElement.classList.toggle("dark-theme", darkMode);
+   document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
+  } catch (error) {}
+ </script>
+ <title>داشبورد | عایق فیروز</title>
+ <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+ <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+ <link rel="stylesheet" href="../css/dashboard.css">
+ <link rel="stylesheet" href="../css/theme.css">
+ <script src="../../assets/site/js/theme.js" defer></script>
+</head>
+<body class="dashboard-body">
+ <main class="dashboard-container">
+  <header class="dashboard-header">
+   <div class="dashboard-brand">
+    <img src="../icons/favicon.svg" alt="لوگو">
+    <div><strong>عایق فیروز</strong><small>طراحی درب و پنجره دوجداره</small></div>
+   </div>
+   <div class="dashboard-header-controls">
+    <button class="shared-theme-toggle" type="button" data-theme-toggle aria-label="تغییر حالت روشن و تاریک" aria-pressed="false">
+     <span class="theme-toggle-track-icon theme-toggle-moon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
+     <span class="theme-toggle-track-icon theme-toggle-sun" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+     <span class="theme-toggle-knob" aria-hidden="true"><i class="fa-solid fa-sun theme-knob-sun"></i><i class="fa-solid fa-moon theme-knob-moon"></i></span>
+    </button>
+    <div class="dashboard-header-actions">
+     <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.4-1.8 3"/><path d="M12 17.5h.01"/></svg>راهنما</button>
+     <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>پیام‌ها</button>
+    </div>
+    <button class="logout-button" id="logoutButton" type="button">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>خروج
+    </button>
+   </div>
+  </header>
+  <section class="dashboard-customer">
+   <div class="customer-details">
+    <div class="customer-info"><strong id="dashboardCustomerName">نام مشتری</strong><span class="customer-system">- مدیر سایت</span></div>
+   </div>
+   <div class="dashboard-customer-actions">
+    <button class="dashboard-new-project" type="button" onclick="window.location.href='./panels/projects.html'">پروژه‌های مشتریان</button>
+    <a class="dashboard-main-site" href="../../index.html" aria-label="ورود به سایت اصلی">
+     سایت اصلی
+    </a>
+   </div>
+  </section>
+  <section class="dashboard-title"><h1>پنل مدیریت و ابزارها</h1></section>
+  <section class="dashboard-tools">
+   <a class="dashboard-tool" href="./panels/financial.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M7 6V4h10v2M3 11h18M10 14h4"/></svg></span><span>مدیریت مالی</span></a>
+   <a class="dashboard-tool" href="./panels/projects.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="m15 16 1.5 1.5L20 14"/></svg></span><span>لیست پروژه‌ها</span></a>
+   <a class="dashboard-tool" href="./panels/catalog.html?type=profile"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></span><span>قیمت پروفیل</span></a>
+   <a class="dashboard-tool" href="./panels/catalog.html?type=glass-hardware"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/><path d="m7 8 2 2M15 15l2 2"/></svg></span><span>شیشه یراق</span></a>
+   <a class="dashboard-tool" href="./panels/catalog.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/><path d="M7.5 7.5h.01M16.5 7.5h.01M7.5 16.5h.01M16.5 16.5h.01"/></svg></span><span>مدیریت اطلاعات پایه طراحی</span></a>
+   <a class="dashboard-tool" href="./panels/profile-cutting.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.2 8.2 7.6 7.6M14 4l6 6M4 14l6 6"/></svg></span><span>بهینه برش و پروفیل</span></a>
+   <a class="dashboard-tool" href="./panels/glass-cutting.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M15 9v12"/></svg></span><span>بهینه برش شیشه</span></a>
+   <a class="dashboard-tool" href="./panels/inventory.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 3l9 5-9 5-9-5Z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/><path d="m7 10.5 9-5"/></svg></span><span>انبارگردانی</span></a>
+   <a class="dashboard-tool" href="./panels/settings.html"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2h-4l-.4 3a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 3h4l.4-3a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/></svg></span><span>تنظیمات سیستم</span></a>
+  </section>
+ </main>
+ <script src="../js/auth.js"></script>
+ <script>
+  if (window.AyegAuth.requireAuth("../login.html", ["admin"])) {
+   const profile = window.AyegAuth.getProfile();
+   const user = window.AyegAuth.getCurrentUser();
+   document.getElementById("dashboardCustomerName").textContent = profile.fullName || user?.username || "مدیر سایت";
+   const logoutButton = document.getElementById("logoutButton");
+   logoutButton?.addEventListener("click", async function () {
+    await window.AyegAuth.logout();
+    window.location.href = "../login.html";
+   });
+  }
+ </script>
+</body>
+</html>

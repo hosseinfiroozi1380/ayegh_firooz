@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود | عایق فیروز</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="stylesheet" href="./css/pages-dashboard-style.css">
+  <link rel="stylesheet" href="./css/theme.css">
+</head>
+
+<body class="auth-form-body">
+  <section class="intro" id="intro" aria-label="صفحه شروع">
+    <div class="brand" id="brand">
+      <div class="brand-icon" aria-hidden="true"><img src="./icons/favicon.svg" alt=""></div>
+      <div class="brand-copy">
+        <div class="brand-name">عایق فیروز</div>
+        <div class="brand-sub">طراحی درب و پنجره دوجداره</div>
+      </div>
+    </div>
+    <div class="loader" id="loader" role="status" aria-label="در حال بارگذاری"></div>
+  </section>
+
+  <main class="page" id="page">
+    <section class="login-card">
+      <div class="mini-brand">
+        <div class="brand-icon" aria-hidden="true"><img src="./icons/favicon.svg" alt=""></div>
+        <div class="brand-copy">
+          <strong>عایق فیروز</strong>
+          <div class="brand-sub">طراحی درب و پنجره دوجداره</div>
+        </div>
+      </div>
+      <h1>ورود به حساب</h1>
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label for="username">نام کاربری</label>
+          <input id="username" name="username" type="text" dir="ltr" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" required>
+        </div>
+        <div class="login-field">
+          <label for="password">رمز عبور</label>
+          <input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید" required>
+        </div>
+        <button class="submit" type="submit">ادامه</button>
+        <a class="auth-switch-link" href="./register.html">هنوز ثبت نام نکرده اید؟</a>
+        <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </section>
+  </main>
+  <script src="./js/auth.js"></script>
+  <script src="./js/theme.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+
+</html>

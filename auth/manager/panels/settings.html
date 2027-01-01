@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات سیستم | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css"><link rel="stylesheet" href="../../css/theme.css"><link rel="stylesheet" href="../../css/panel-design.css">
+</head>
+<body class="dashboard-body panel-page">
+  <script>try { if (localStorage.getItem('dashboard-theme') === 'dark') document.body.classList.add('dark-theme'); } catch (error) {}</script>
+  <main class="panel-container">
+    <section class="panel-title"><div class="panel-title-text"><h2>تنظیمات سیستم</h2><p>ویرایش مشخصات مجموعه، اطلاعات پیش‌فرض مشتری و عنوان فاکتور</p></div><a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></section>
+    <form id="settingsForm">
+      <section class="panel-card">
+        <div class="panel-section-head"><div><h3>اطلاعات حساب کاربری</h3><small>اطلاعات ثبت‌نام شما در این بخش نمایش داده می‌شود و برای فرم پروژه، منوی طراحی و فاکتور استفاده خواهد شد.</small></div></div>
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="profileFirstName">نام</label><input class="panel-field" id="profileFirstName" name="profileFirstName" required></div>
+          <div class="panel-form-field"><label for="profileLastName">نام خانوادگی</label><input class="panel-field" id="profileLastName" name="profileLastName" required></div>
+          <div class="panel-form-field"><label for="profileUsername">نام کاربری</label><input class="panel-field" id="profileUsername" name="profileUsername" pattern="[^\s]{3,40}" required></div>
+          <div class="panel-form-field"><label for="profileEmail">ایمیل</label><input class="panel-field" id="profileEmail" name="profileEmail" type="email" dir="ltr" required></div>
+          <div class="panel-form-field"><label for="profilePhone">شماره تلفن</label><input class="panel-field" id="profilePhone" name="profilePhone" type="tel" dir="ltr" required></div>
+          <div class="panel-form-field"><label for="profileTitle">عنوان</label><input class="panel-field" id="profileTitle" name="profileTitle" placeholder="عنوان یا زمینه فعالیت"></div>
+          <div class="panel-form-field"><label for="profileProvince">استان</label><input class="panel-field" id="profileProvince" name="profileProvince"></div>
+          <div class="panel-form-field"><label for="profileCity">شهر</label><input class="panel-field" id="profileCity" name="profileCity"></div>
+          <div class="panel-form-field tool-field-wide"><label for="profileAddress">آدرس</label><textarea class="panel-field" id="profileAddress" name="profileAddress" rows="2"></textarea></div>
+          <div class="panel-form-field tool-field-wide"><label for="profileDescription">توضیحات</label><textarea class="panel-field" id="profileDescription" name="profileDescription" rows="2"></textarea></div>
+        </div>
+      </section>
+      <section class="panel-card">
+        <div class="panel-section-head"><div><h3>مشخصات مجموعه</h3><small>این مشخصات در سربرگ فاکتور استفاده می‌شوند.</small></div></div>
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="companyName">نام مجموعه</label><input class="panel-field" id="companyName" name="companyName" value="عایق فیروز" required></div>
+          <div class="panel-form-field"><label for="companyTitle">عنوان / زمینه فعالیت</label><input class="panel-field" id="companyTitle" name="companyTitle" value="طراحی درب و پنجره"></div>
+          <div class="panel-form-field"><label for="companyPhone">شماره تلفن مجموعه</label><input class="panel-field" id="companyPhone" name="companyPhone" type="tel"></div>
+          <div class="panel-form-field"><label for="companyProvince">استان</label><input class="panel-field" id="companyProvince" name="companyProvince"></div>
+          <div class="panel-form-field"><label for="companyCity">شهر</label><input class="panel-field" id="companyCity" name="companyCity"></div>
+          <div class="panel-form-field tool-field-wide"><label for="companyAddress">آدرس مجموعه</label><textarea class="panel-field" id="companyAddress" name="companyAddress" rows="2"></textarea></div>
+          <div class="panel-form-field tool-field-wide"><label for="companyDescription">توضیحات مجموعه</label><textarea class="panel-field" id="companyDescription" name="companyDescription" rows="2"></textarea></div>
+        </div>
+      </section>
+      <section class="panel-card">
+        <div class="panel-section-head"><div><h3>پیش‌فرض پروژه و مشتری</h3><small>این مقادیر هنگام ایجاد پروژه جدید به‌صورت خودکار در فرم قرار می‌گیرند و قابل تغییر هستند.</small></div></div>
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="defaultProjectTitle">عنوان پیش‌فرض پروژه</label><input class="panel-field" id="defaultProjectTitle" name="defaultProjectTitle"></div>
+          <div class="panel-form-field"><label for="defaultCustomerName">نام مشتری پیش‌فرض</label><input class="panel-field" id="defaultCustomerName" name="defaultCustomerName"></div>
+          <div class="panel-form-field"><label for="defaultCustomerPhone">شماره تلفن مشتری</label><input class="panel-field" id="defaultCustomerPhone" name="defaultCustomerPhone" type="tel"></div>
+          <div class="panel-form-field"><label for="defaultProvince">استان مشتری</label><input class="panel-field" id="defaultProvince" name="defaultProvince"></div>
+          <div class="panel-form-field"><label for="defaultCity">شهر مشتری</label><input class="panel-field" id="defaultCity" name="defaultCity"></div>
+          <div class="panel-form-field tool-field-wide"><label for="defaultAddress">آدرس مشتری / محل پروژه</label><textarea class="panel-field" id="defaultAddress" name="defaultAddress" rows="2"></textarea></div>
+          <div class="panel-form-field tool-field-wide"><label for="defaultDescription">توضیحات پیش‌فرض</label><textarea class="panel-field" id="defaultDescription" name="defaultDescription" rows="2"></textarea></div>
+        </div>
+      </section>
+      <section class="panel-card">
+        <div class="panel-section-head"><div><h3>عنوان فاکتور و توضیحات چاپ</h3><small>متن این بخش در نسخه چاپی فاکتور نمایش داده می‌شود.</small></div></div>
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="invoiceTitle">عنوان فاکتور</label><input class="panel-field" id="invoiceTitle" name="invoiceTitle" value="فاکتور اصلی و نهایی پروژه"></div>
+          <div class="panel-form-field tool-field-wide"><label for="invoiceNote">توضیحات پایین فاکتور</label><textarea class="panel-field" id="invoiceNote" name="invoiceNote" rows="2"></textarea></div>
+        </div>
+      </section>
+      <div class="tool-actions settings-actions"><button class="panel-btn primary" type="submit">ذخیره تنظیمات</button><button class="panel-btn" id="resetSettings" type="button">بازگردانی مقادیر پیش‌فرض</button><span id="settingsMessage" class="panel-inline-message" aria-live="polite"></span></div>
+    </form>
+  </main>
+  <script src="../../js/auth.js"></script>
+  <script>if (!window.AyegAuth.requireAuth('../../login.html', ['admin'])) throw new Error('دسترسی مدیر سایت لازم است.');</script>
+  <script src='./settings.js'></script>
+</body>
+</html>

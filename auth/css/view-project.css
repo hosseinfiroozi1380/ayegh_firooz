@@ -1,0 +1,349 @@
+@font-face {
+  font-family: "IRANSansWeb";
+  src: url("../fonts/IRANSansWeb-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --view-bg: #f7f9fc;
+  --view-surface: #fff;
+  --view-surface-soft: #eef3fa;
+  --view-ink: #202b40;
+  --view-heading: #17243b;
+  --view-muted: #58667d;
+  --view-line: #dce3ee;
+  --view-blue: #3478ee;
+  --view-blue-hover: #195bcf;
+  --view-shadow: 0 5px 20px rgba(30, 48, 76, .055);
+  --view-radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+html { background: var(--view-bg); }
+body {
+  margin: 0;
+  padding: 22px clamp(12px, 2.4vw, 34px);
+  background: var(--view-bg);
+  color: var(--view-ink);
+  font: 14px/1.7 "IRANSansWeb", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  transition: background-color .22s ease, color .22s ease;
+}
+button, a { font: inherit; }
+.view-page { width: 100%; max-width: 1240px; min-width: 0; margin: 0 auto; display: grid; gap: 16px; }
+.panel-surface {
+  min-width: 0;
+  background: var(--view-surface);
+  border: 1px solid var(--view-line);
+  border-radius: var(--view-radius);
+  box-shadow: var(--view-shadow);
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+
+/* سربرگ صفحه مشاهده پروژه */
+.view-header {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(250px, 1.2fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 18px;
+}
+.view-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.view-logo { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
+.brand-name { color: var(--view-heading); font-size: 18px; font-weight: 500; }
+.brand-caption { color: var(--view-muted); font-size: 13px; }
+.view-title-wrap { min-width: 0; text-align: center; }
+.view-title-wrap h1 { margin: 0; color: var(--view-heading); font-size: 22px; font-weight: 500; line-height: 1.6; }
+.view-title-wrap p { margin: 4px 0 0; color: var(--view-muted); font-size: 13px; overflow-wrap: anywhere; }
+.view-title-wrap .view-customer-name { margin-top: 3px; color: var(--view-heading); font-size: 15px; font-weight: 500; }
+.view-title-wrap small { display: block; margin-top: 2px; color: var(--view-muted); font-size: 12px; overflow-wrap: anywhere; }
+.view-actions { display: flex; align-items: center; justify-content: flex-end; gap: 9px; flex-wrap: wrap; }
+.view-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px; border-radius: 9px;
+  border: 1px solid var(--view-line); text-decoration: none; cursor: pointer;
+  white-space: nowrap; font-size: 13px; font-weight: 500; transition: .2s ease;
+}
+.view-button svg { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.view-button.secondary { color: var(--view-ink); background: var(--view-surface-soft); }
+.view-button.primary { color: #fff; background: var(--view-blue); border-color: var(--view-blue); }
+.view-button.primary:hover { background: var(--view-blue-hover); border-color: var(--view-blue-hover); }
+.view-button.secondary:hover { color: #fff; background: var(--view-blue); border-color: var(--view-blue); }
+.view-button:focus-visible, .view-design-button:focus-visible, .modal-close-button:focus-visible { outline: 3px solid #b9d1ff; outline-offset: 2px; }
+
+
+/* اطلاعات کلی پروژه */
+.project-summary { padding: 16px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.summary-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--view-line); border-radius: 10px; background: var(--view-surface-soft); }
+.summary-item small { display: block; color: var(--view-muted); font-size: 12px; margin-bottom: 5px; }
+.summary-item strong { display: block; color: var(--view-ink); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* فهرست آیتم‌ها و جزئیات */
+.project-items { padding: 20px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.section-heading h2 { margin: 0; color: var(--view-heading); font-size: 19px; font-weight: 500; }
+.section-heading p { margin: 4px 0 0; color: var(--view-muted); font-size: 13px; }
+.items-count { flex: 0 0 auto; padding: 6px 12px; border-radius: 8px; background: #eaf1ff; color: #2764c8; font-size: 13px; font-weight: 500; }
+.item-list { display: grid; gap: 13px; }
+.item-card { min-width: 0; border: 1px solid var(--view-line); border-radius: 12px; overflow: hidden; background: var(--view-surface); }
+.item-card-head {
+  display: grid; grid-template-columns: 88px 38px minmax(0, 1fr) auto; align-items: center;
+  gap: 11px; padding: 12px 14px; background: var(--view-surface-soft); border-bottom: 1px solid var(--view-line);
+}
+.item-design-thumb { display: block; width: 88px; height: 66px; object-fit: contain; background: #fff; border: 1px solid var(--view-line); border-radius: 7px; }
+.item-design-thumb-empty { display: grid; place-items: center; color: var(--view-muted); font-size: 11px; }
+.item-index { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #eaf1ff; color: #2764c8; font-size: 14px; font-weight: 500; }
+.item-title { min-width: 0; color: var(--view-heading); font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.item-system { display: inline-block; margin-right: 6px; color: var(--view-muted); font-size: 12px; font-weight: 400; }
+.view-design-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; padding: 7px 12px; border: 1px solid #cbdcff; border-radius: 8px;
+  background: #f2f6ff; color: #2865c8; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.view-design-button:hover { color: #fff; background: var(--view-blue); border-color: var(--view-blue); }
+.view-design-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.view-design-button:disabled { opacity: .45; cursor: not-allowed; }
+.item-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.item-detail { min-width: 0; padding: 11px 13px; border-left: 1px solid var(--view-line); border-bottom: 1px solid var(--view-line); }
+.item-detail small { display: block; color: var(--view-muted); font-size: 12px; margin-bottom: 4px; }
+.item-detail strong { display: block; color: var(--view-ink); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.item-detail:last-child, .item-detail:nth-last-child(2) { border-bottom: 0; }
+.empty-list { padding: 30px 14px; border: 1px dashed #cbd5e3; border-radius: 10px; color: var(--view-muted); text-align: center; font-size: 14px; }
+.totals-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-top: 16px; }
+.total-card { min-width: 0; padding: 13px 14px; border: 1px solid var(--view-line); border-radius: 10px; background: var(--view-surface); }
+.total-card small { display: block; color: var(--view-muted); font-size: 12px; margin-bottom: 5px; }
+.total-card strong { display: block; color: var(--view-ink); font-size: 15px; overflow-wrap: anywhere; }
+.total-card.final { background: #f1f6ff; border-color: #b8d0ff; }
+.view-note { margin: 14px 0 0; color: var(--view-muted); text-align: center; font-size: 12px; }
+
+/* نمایش بزرگ تصویر طراحی */
+.design-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+.design-modal.is-open { display: flex; }
+.design-modal-backdrop { position: absolute; inset: 0; background: rgba(12, 22, 38, .76); }
+.design-modal-panel {
+  position: relative; z-index: 1; width: min(1040px, 100%); max-height: min(94vh, 1000px);
+  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--view-line); border-radius: var(--view-radius);
+  background: var(--view-surface); box-shadow: 0 20px 70px rgba(0,0,0,.28);
+}
+.design-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--view-line); }
+.design-modal-header h2 { margin: 0; color: var(--view-heading); font-size: 17px; }
+.design-modal-header p { margin: 3px 0 0; color: var(--view-muted); font-size: 12px; }
+.modal-close-button {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto;
+  border: 1px solid var(--view-line); border-radius: 9px; background: var(--view-surface-soft);
+  color: var(--view-ink); font: 27px/1 Tahoma, sans-serif; cursor: pointer;
+}
+.design-modal-image-wrap { min-height: 220px; max-height: calc(94vh - 76px); padding: 16px; overflow: auto; display: grid; place-items: center; background: var(--view-surface-soft); }
+.design-modal-image-wrap img { display: block; max-width: 100%; max-height: calc(94vh - 120px); width: auto; height: auto; object-fit: contain; background: #fff; border: 1px solid var(--view-line); border-radius: 8px; }
+body.modal-open { overflow: hidden; }
+#projectInvoicePrint { display: none; }
+
+/* حالت تاریک، هماهنگ با پنل پروژه‌ها */
+html.dark-theme, html.dark-theme body, body.dark-theme {
+  --view-bg: #101827;
+  --view-surface: #1b2738;
+  --view-surface-soft: #202e43;
+  --view-ink: #e7edf7;
+  --view-heading: #edf2fb;
+  --view-muted: #a7b3c7;
+  --view-line: #344158;
+  --view-shadow: none;
+  background: var(--view-bg) !important;
+  color: var(--view-ink) !important;
+}
+.dark-theme .panel-surface,
+.dark-theme .item-card { background: var(--view-surface); border-color: var(--view-line); box-shadow: none; }
+.dark-theme .brand-name,
+.dark-theme .view-title-wrap h1,
+.dark-theme .section-heading h2,
+.dark-theme .item-title,
+.dark-theme .design-modal-header h2 { color: var(--view-heading); }
+.dark-theme .summary-item,
+.dark-theme .item-card-head,
+.dark-theme .total-card,
+.dark-theme .design-modal-image-wrap { background: var(--view-surface-soft); border-color: var(--view-line); }
+.dark-theme .summary-item strong,
+.dark-theme .item-detail strong,
+.dark-theme .total-card strong { color: var(--view-ink); }
+.dark-theme .items-count { color: #a9ceff; background: #203650; }
+.dark-theme .view-button.secondary { color: #e1e8f3; background: #202d40; border-color: #3a4960; }
+.dark-theme .view-button.secondary:hover { color: #fff; background: var(--view-blue); border-color: var(--view-blue); }
+.dark-theme .view-design-button { color: #a9ceff; background: #203650; border-color: #355477; }
+.dark-theme .view-design-button:hover { color: #fff; background: var(--view-blue); border-color: var(--view-blue); }
+.dark-theme .item-index { color: #a9ceff; background: #263f63; }
+.dark-theme .total-card.final { background: #203650; border-color: #355477; }
+.dark-theme .design-modal-panel { background: var(--view-surface); border-color: var(--view-line); }
+.dark-theme .modal-close-button { color: var(--view-ink); background: #202d40; border-color: var(--view-line); }
+.dark-theme .item-design-thumb,
+.dark-theme .design-modal-image-wrap img { background: #fff; }
+
+/* تبلت و لپ‌تاپ کوچک */
+@media (min-width: 1500px) {
+  .view-page { max-width: 1440px; }
+}
+
+@media (max-width: 980px) {
+  .view-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .view-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  body { padding: 14px; }
+  .view-page { gap: 13px; }
+  .view-header { grid-template-columns: 1fr; gap: 12px; padding: 15px 16px; }
+  .view-title-wrap { text-align: center; }
+  .view-actions { grid-column: auto; justify-content: flex-start; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-detail:nth-last-child(2) { border-bottom: 1px solid var(--view-line); }
+  .totals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  body { padding: 10px; font-size: 13px; }
+  .view-page { gap: 10px; }
+  .view-header, .project-items { padding: 12px; }
+  .project-summary { padding: 10px; }
+  .view-logo { width: 44px; height: 44px; }
+  .brand-name { font-size: 17px; }
+  .brand-caption { font-size: 12px; }
+  .view-title-wrap h1 { font-size: 19px; }
+  .view-title-wrap p { font-size: 12px; }
+  .view-actions { display: grid; grid-template-columns: minmax(0, 1fr) 42px; width: 100%; gap: 7px; }
+  .view-actions .panel-back { justify-self: end; }
+  .view-button { min-height: 42px; white-space: normal; text-align: center; padding: 7px 8px; font-size: 12.5px; }
+  .summary-grid { gap: 7px; }
+  .summary-item small { font-size: 12px; }
+  .summary-item strong { font-size: 13px; }
+  .section-heading { align-items: flex-start; }
+  .section-heading h2 { font-size: 17px; }
+  .section-heading p { font-size: 12px; }
+  .items-count { padding: 5px 9px; font-size: 12px; }
+  .item-card-head { grid-template-columns: 62px 30px minmax(0, 1fr) auto; gap: 7px; padding: 9px; }
+  .item-design-thumb { width: 62px; height: 48px; }
+  .item-index { width: 27px; height: 27px; font-size: 12px; }
+  .item-title { font-size: 13px; }
+  .item-system { font-size: 12px; }
+  .view-design-button { width: 38px; height: 38px; min-height: 38px; padding: 0; }
+  .view-design-button span { display: none; }
+  .item-detail small { font-size: 12px; }
+  .item-detail strong { font-size: 12px; }
+  .totals-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .total-card { padding: 9px; }
+  .total-card small { font-size: 12px; }
+  .total-card strong { font-size: 13px; }
+  .design-modal { padding: 8px; }
+  .design-modal-panel { max-height: 96vh; border-radius: 11px; }
+  .design-modal-header { padding: 10px 12px; }
+  .design-modal-header h2 { font-size: 15px; }
+  .design-modal-image-wrap { padding: 7px; min-height: 150px; max-height: calc(96vh - 66px); }
+  .design-modal-image-wrap img { max-height: calc(96vh - 100px); }
+}
+@media (max-width: 360px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .view-actions { grid-template-columns: minmax(0, 1fr) 42px; }
+  .item-card-head { grid-template-columns: 54px 26px minmax(0, 1fr) 36px; gap: 5px; }
+  .item-design-thumb { width: 54px; height: 43px; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body > :not(#projectInvoicePrint) { display: none !important; }
+  #projectInvoicePrint {
+    display: block !important; position: static !important; inset: auto !important;
+    width: 100% !important; margin: 0 !important; padding: 10mm 11mm !important;
+    background: #fff !important; color: #111 !important; visibility: visible !important;
+    font-family: "IRANSansWebPDF", "IRANSansWeb", Tahoma, Arial, sans-serif !important;
+    direction: rtl; opacity: 1 !important;
+  }
+  #projectInvoicePrint, #projectInvoicePrint * {
+    box-sizing: border-box; font-family: "IRANSansWebPDF", "IRANSansWeb", Tahoma, Arial, sans-serif !important;
+    color: #111 !important; -webkit-text-fill-color: #111 !important; visibility: visible !important; opacity: 1 !important;
+  }
+  #projectInvoicePrint .pdf-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; border-bottom:1px solid #222; padding:0 0 10px; margin-bottom:12px; }
+  #projectInvoicePrint .pdf-company { display:flex; align-items:center; gap:8px; }
+  #projectInvoicePrint .pdf-logo { width:31px; height:31px; display:grid; place-items:center; flex:0 0 auto; }
+  #projectInvoicePrint .pdf-logo svg { width:31px; height:31px; display:block; }
+  #projectInvoicePrint .pdf-company-name { font-size:15px; font-weight: 500; }
+  #projectInvoicePrint .pdf-company-sub { font-size:9px; margin-top:2px; }
+  #projectInvoicePrint .pdf-title-wrap { min-width: 0; text-align: center; }
+  #projectInvoicePrint .pdf-title { text-align:center; font-size:16px; font-weight: 500; white-space:nowrap; }
+  #projectInvoicePrint .pdf-customer-name { margin-top:4px; text-align:center; font-size:10px; font-weight:500; }
+  #projectInvoicePrint .pdf-company-meta,
+  #projectInvoicePrint .pdf-customer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; padding:5px 0; font-size:8px; }
+  #projectInvoicePrint .pdf-customer-meta { margin-bottom:8px; border-bottom:1px solid #bbb; padding-bottom:7px; }
+  #projectInvoicePrint .pdf-project-number { text-align:left; font-size:9px; line-height:1.9; }
+  #projectInvoicePrint .pdf-section-title { font-size:11px; font-weight: 500; margin:0 0 6px; }
+  #projectInvoicePrint .pdf-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:8px; }
+  #projectInvoicePrint .pdf-table th, #projectInvoicePrint .pdf-table td { border:1px solid #8e8e8e; padding:5px 4px; text-align:center; vertical-align:middle; }
+  #projectInvoicePrint .pdf-table thead { display:table-header-group; }
+  #projectInvoicePrint .pdf-table tr { break-inside:avoid; page-break-inside:avoid; }
+  #projectInvoicePrint .pdf-table th { background:#ededed !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #projectInvoicePrint .pdf-table .pdf-rowno { width:5%; }
+  #projectInvoicePrint .pdf-table .pdf-design { width:21%; }
+  #projectInvoicePrint .pdf-table .pdf-details { width:43%; }
+  #projectInvoicePrint .pdf-table .pdf-area { width:10%; }
+  #projectInvoicePrint .pdf-table .pdf-unit { width:7%; }
+  #projectInvoicePrint .pdf-table .pdf-unitprice { width:7%; }
+  #projectInvoicePrint .pdf-table .pdf-total { width:7%; }
+  #projectInvoicePrint .pdf-design-image { width:100%; height:105px; display:block; object-fit:contain; margin:auto; background:#fff; }
+  #projectInvoicePrint .pdf-item-info { text-align:right; line-height:1.65; }
+  #projectInvoicePrint .pdf-item-title { font-size:9px; font-weight: 500; margin-bottom:3px; }
+  #projectInvoicePrint .pdf-item-lines { display:grid; grid-template-columns:1fr 1fr; gap:1px 5px; }
+  #projectInvoicePrint .pdf-item-lines span { display:block; overflow-wrap:anywhere; }
+  #projectInvoicePrint .pdf-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:9px; }
+  #projectInvoicePrint .pdf-summary-box { border:1px solid #aaa; border-radius:4px; text-align:center; padding:6px; }
+  #projectInvoicePrint .pdf-summary-box small { display:block; font-size:8px; color:#555; margin-bottom:3px; }
+  #projectInvoicePrint .pdf-summary-box strong { font-size:10px; }
+  #projectInvoicePrint .pdf-bottom { display:grid; grid-template-columns:1fr 1.2fr; gap:10px; align-items:start; margin-top:9px; break-inside:avoid; page-break-inside:avoid; }
+  #projectInvoicePrint .pdf-note { font-size:8px; line-height:1.8; padding:7px; border:1px solid #ccc; }
+  #projectInvoicePrint .pdf-costs { width:100%; border-collapse:collapse; font-size:9px; }
+  #projectInvoicePrint .pdf-costs td { border:1px solid #aaa; padding:6px 7px; }
+  #projectInvoicePrint .pdf-costs tr:last-child { font-weight: 500; background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #projectInvoicePrint .pdf-footer { display:flex; justify-content:space-between; border-top:1px solid #999; margin-top:12px; padding-top:6px; font-size:8px; break-inside:avoid; page-break-inside:avoid; }
+}
+
+
+/* پنل قیمت‌گذاری مدیر سایت */
+.admin-invoice-editor { padding: 20px; }
+.admin-invoice-editor[hidden] { display: none !important; }
+.invoice-admin-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.invoice-admin-head h2 { margin:0; color:var(--view-heading); font-size:19px; }
+.invoice-admin-head p { margin:5px 0 0; color:var(--view-muted); font-size:13px; }
+.invoice-admin-status { flex:0 0 auto; padding:6px 10px; border:1px solid var(--view-line); background:var(--view-surface-soft); color:var(--view-muted); font-size:12px; }
+.invoice-line-table-wrap { width:100%; overflow:auto; border:1px solid var(--view-line); }
+.invoice-line-table { width:100%; min-width:900px; border-collapse:collapse; text-align:right; }
+.invoice-line-table th,.invoice-line-table td { padding:10px 11px; border-bottom:1px solid var(--view-line); color:var(--view-ink); vertical-align:middle; white-space:nowrap; }
+.invoice-line-table th { background:var(--view-surface-soft); color:var(--view-heading); font-size:12px; font-weight:500; }
+.invoice-line-table td { font-size:13px; }
+.invoice-line-table tr:last-child td { border-bottom:0; }
+.invoice-input { width:100%; min-width:0; min-height:41px; padding:8px 10px; border:1px solid var(--view-line); border-radius:7px; outline:none; background:var(--view-surface); color:var(--view-ink); font:inherit; }
+.invoice-input:focus { border-color:var(--view-blue); box-shadow:0 0 0 3px color-mix(in srgb,var(--view-blue) 14%,transparent); }
+.invoice-fields-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.invoice-fields-grid > div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.invoice-fields-grid label { color:var(--view-muted); font-size:12px; }
+.invoice-fields-grid .invoice-field-wide { grid-column:1/-1; }
+.invoice-fields-grid textarea { resize:vertical; }
+.invoice-live-total { display:flex; flex-wrap:wrap; gap:9px 18px; margin-top:16px; padding:13px; border:1px solid var(--view-line); background:var(--view-surface-soft); color:var(--view-muted); font-size:13px; }
+.invoice-live-total strong { color:var(--view-heading); font-weight:500; }
+.invoice-live-total span:nth-last-child(2) strong { color:#16834b; }
+.invoice-admin-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:15px; }
+.invoice-admin-actions .view-button { min-width:145px; }
+.invoice-admin-actions .view-button.primary { background:var(--view-blue); color:#fff; border-color:var(--view-blue); }
+.invoice-admin-actions .view-button.primary:hover { background:var(--view-blue-hover); border-color:var(--view-blue-hover); }
+.invoice-waiting-note { grid-column:1/-1; padding:15px; border:1px dashed var(--view-line); background:var(--view-surface-soft); color:var(--view-muted); text-align:center; }
+.dark-theme .invoice-admin-status,.dark-theme .invoice-live-total { background:var(--view-surface-soft); border-color:var(--view-line); }
+.dark-theme .invoice-input { background:#142033; color:var(--view-ink); border-color:var(--view-line); }
+@media(max-width:900px) { .invoice-fields-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) {
+  .admin-invoice-editor { padding:13px; }
+  .invoice-admin-head { display:block; }
+  .invoice-admin-status { display:inline-block; margin-top:10px; }
+  .invoice-fields-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .invoice-fields-grid .invoice-field-wide { grid-column:1/-1; }
+  .invoice-admin-actions { display:grid; grid-template-columns:1fr; }
+  .invoice-admin-actions .view-button { width:100%; }
+}

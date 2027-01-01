@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت مالی | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/panel-design.css">
+</head>
+<body class="dashboard-body panel-page">
+  <script>try { if (localStorage.getItem('dashboard-theme') === 'dark') document.body.classList.add('dark-theme'); } catch (error) {}</script>
+  <main class="panel-container">
+    <section class="panel-title">
+      <div class="panel-title-text"><h2>مدیریت مالی</h2><p>ثبت دریافت‌ها و پرداخت‌ها، پیگیری مطالبات و بررسی مانده حساب</p></div>
+      <a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <section class="panel-kpis panel-kpis-four">
+      <div class="panel-kpi"><span>دریافت‌های وصول‌شده</span><strong id="kpiReceived">۰ تومان</strong></div>
+      <div class="panel-kpi"><span>پرداخت‌های انجام‌شده</span><strong id="kpiPaid">۰ تومان</strong></div>
+      <div class="panel-kpi"><span>مطالبات در انتظار</span><strong id="kpiReceivable">۰ تومان</strong></div>
+      <div class="panel-kpi"><span>مانده خالص</span><strong id="kpiBalance">۰ تومان</strong></div>
+    </section>
+
+    <section class="panel-card">
+      <div class="panel-section-head">
+        <div><h3>دفتر دریافت و پرداخت</h3><small id="recordCount">۰ تراکنش</small></div>
+        <button class="panel-btn primary" id="addBtn" type="button">ثبت تراکنش جدید</button>
+      </div>
+      <div class="panel-toolbar finance-toolbar">
+        <div class="panel-search-group"><input class="panel-field search" id="search" placeholder="جستجو در شرح، مشتری، پروژه یا مبلغ..." aria-label="جستجو در تراکنش‌ها"><button class="panel-btn primary" id="searchBtn" type="button">جست‌وجو</button></div>
+        <div class="panel-filter-group" role="group" aria-label="فیلتر تراکنش‌ها">
+          <button class="panel-btn is-active" data-filter="all" type="button">همه</button>
+          <button class="panel-btn" data-filter="received" type="button">وصول‌شده</button>
+          <button class="panel-btn" data-filter="pending" type="button">در انتظار</button>
+          <button class="panel-btn" data-filter="expense" type="button">پرداخت‌ها</button>
+        </div>
+      </div>
+      <div class="panel-table-wrap">
+        <table class="panel-table">
+          <thead><tr><th>شرح تراکنش</th><th>نوع</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th><th>مشتری / پروژه</th><th>روش پرداخت</th><th>عملیات</th></tr></thead>
+          <tbody id="tableBody"><tr><td class="panel-empty" colspan="8">در حال بارگذاری اطلاعات...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="panel-note">محاسبات مالی این نسخه موقت بر اساس تراکنش‌هایی است که در همین مرورگر ثبت می‌کنید؛ اطلاعات بین دستگاه‌ها همگام‌سازی نمی‌شود.</p>
+    </section>
+  </main>
+
+  <div class="panel-modal" id="recordModal" aria-hidden="true">
+    <div class="panel-modal-box">
+      <div class="panel-modal-head"><h3 id="modalTitle">ثبت تراکنش جدید</h3><button type="button" class="wd-3d-close-btn close close-dialog" id="closeModal" title="بستن" aria-label="بستن">×</button></div>
+      <form id="recordForm"><div class="panel-form-grid" id="formFields"></div><div class="panel-modal-actions"><button class="panel-btn primary" type="submit">ذخیره تراکنش</button></div></form>
+    </div>
+  </div>
+  <script src="../../js/auth.js"></script>
+  <script>if (!window.AyegAuth.requireAuth('../../login.html', ['admin'])) throw new Error('دسترسی مدیر سایت لازم است.');</script>
+  <script src="./financial.js"></script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عایق فیروز | طراحی درب و پنجره</title>
+  <script src="../js/auth.js"></script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('dashboard-theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      if (!window.AyegAuth || !window.AyegAuth.requireAuth("../login.html", ["customer"])) return;
+      let projects = [];
+      try { projects = JSON.parse(localStorage.getItem("firouz-projects") || "[]"); } catch (error) {}
+      if (!Array.isArray(projects)) projects = [];
+      let sessionProject = null;
+      try { sessionProject = JSON.parse(sessionStorage.getItem("activeProject") || "null"); } catch (error) {}
+      const activeId = sessionStorage.getItem("activeProjectId") || sessionProject?.id;
+      const currentUser = window.AyegAuth.getCurrentUser();
+      const activeExists = activeId && projects.some(project =>
+        String(project.id) === String(activeId) &&
+        (String(project.ownerId || '') === String(currentUser?.id || '') ||
+         String(project.ownerUsername || project.customerUsername || '') === String(currentUser?.username || ''))
+      );
+      if (!activeExists) window.location.replace("./new-project.html");
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg" />
+  <link rel="stylesheet" href="https://cdn.lineicons.com/4.0/lineicons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preload" href="../fonts/IRANSansWeb-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <style>
+    /* فونت اصلی پروژه؛ همان فایل TTF برای وزن‌های متداول متن و تیتر ثبت می‌شود. */
+    @font-face {
+      font-family: "IRANSansWeb";
+      src: url("../fonts/IRANSansWeb-Medium.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IRANSansWeb";
+      src: url("../fonts/IRANSansWeb-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    body {
+      font-family: "IRANSansWeb", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    /* در شروع فقط خود بوم و فهرست آیتم‌ها پنهان‌اند؛ همه منوها و دکمه‌ها ثابت می‌مانند. */
+    body.designer-start-empty #canvasWrap #designCanvas { visibility: hidden; }
+    body.designer-start-empty .right-panel .wd-section-block { display: none !important; }
+    .design-tool-locked { opacity: .72; cursor: not-allowed !important; }
+
+
+  </style>
+</head>
+
+<body class="designer-start-empty">
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+  <main class="layout">
+    <!-- منو راست -->
+    <aside class="panel right-panel">
+      <div class="brand">
+        <span class="brand-icon">
+          <img src="../icons/favicon.svg" alt="عایق فیروز">
+        </span>
+        <div class="brand-text">
+          <span>عایق فیروز</span>
+          <small>طراحی درب و پنجره</small>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="side-actions">
+        <button class="side-action" id="calculationsBtn">
+          <i class="ti ti-calculator"></i>
+          <span><strong>محاسبات</strong></span>
+        </button>
+        <button class="side-action" id="saveBtn">
+          <i class="ti ti-device-floppy"></i>
+          <span><strong>ذخیره پروژه</strong></span>
+        </button>
+        <a href="./dashboard.html" class="side-action" id="settingsBtn">
+          <i class="ti ti-settings"></i>
+          <span><strong>تنظیمات</strong></span>
+        </a>
+        <button type="button" class="designer-theme-toggle" id="designerThemeToggle" aria-pressed="false">
+          <span class="designer-theme-icon"><i class="ti ti-moon"></i></span>
+          <span class="designer-theme-label">حالت تاریک</span>
+        </button>
+      </div>
+      <div class="shape-buttons">
+        <button id="newBtn" class="primary">
+          <img src="../icons/Rectangle.svg" alt="" />
+          مستطیل</button>
+        <button id="polygonBtn" class="primary">
+          <img src="../icons/Non_rectangular.svg" alt="" />
+          غیرمستطیل</button>
+      </div>
+      <div class="panel-divider"></div>
+      <!-- ITEMS -->
+      <section class="wd-section-block">
+        <div class="wd-items-stack" id="layerlist">
+        </div>
+      </section>
+    </aside>
+    <!-- بوم طراحی -->
+    <section class="workspace">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="designCanvas" aria-label="بوم طراحی درب و پنجره"></canvas>
+
+        <!-- نوار دسته‌بندی ابزارها؛ فقط در موبایل نمایش داده می‌شود -->
+        <div class="mobile-category-tools" aria-label="دسته‌بندی ابزارهای طراحی">
+          <button type="button" class="mobile-category-button"
+            onclick="document.getElementById('mullionDialog').showModal()">
+            <img src="../icons/mullion.svg" alt=""><span>مولین</span>
+          </button>
+          <button type="button" class="mobile-category-button"
+            onclick="document.getElementById('windowDialog').showModal()">
+            <img src="../icons/window.svg" alt=""><span>پنجره</span>
+          </button>
+          <button type="button" class="mobile-category-button"
+            onclick="document.getElementById('doorDialog').showModal()">
+            <img src="../icons/door.svg" alt=""><span>در</span>
+          </button>
+          <button type="button" class="mobile-category-button"
+            onclick="document.getElementById('panelDialog').showModal()">
+            <img src="../icons/panel.svg" alt=""><span>پنل</span>
+          </button>
+          <button type="button" class="mobile-category-button"
+            onclick="document.getElementById('otherDialog').showModal()">
+            <img src="../icons/other.svg" alt=""><span>سایر</span>
+          </button>
+        </div>
+
+        <div class="canvas-tools">
+          <button id="openRightMenuBtn" type="button" title="منوی راست"><i
+              class="ti ti-layout-sidebar-right"></i></button>
+          <button id="openLeftMenuBtn" type="button" title="منوی چپ"><i class="ti ti-menu-2"></i></button>
+          <button id="sortVerticalMullionsBtn" type="button" title="یکسان‌سازی مولین‌های عمودی"><i
+              class="ti ti-ruler-measure"></i></button>
+          <button id="sortHorizontalMullionsBtn" type="button" title="یکسان‌سازی مولین‌های افقی"><i
+              class="ti ti-ruler-measure wd-ruler-vertical"></i></button>
+          <button id="reverseOpeningBtn" type="button" title="برعکس بازشو"><i class="ti ti-flip-vertical"></i></button>
+          <button id="copyBtn" type="button" title="کپی"><i class="ti ti-copy"></i></button>
+          <button id="deleteBtn" title="حذف"><i class="ti ti-trash"></i></button>
+          <button id="undoBtn" title="بازگشت"><i class="ti ti-arrow-back-up"></i></button>
+          <button id="redoBtn" title="انجام مجدد"><i class="ti ti-arrow-forward-up"></i></button>
+          <button id="resetBtn" title="بازنشانی"><i class="ti ti-arrows-maximize"></i></button>
+          <button id="zoomOutBtn" title="کوچک‌نمایی"><i class="ti ti-minus"></i></button>
+          <button id="zoomInBtn" title="بزرگ‌نمایی"><i class="ti ti-plus"></i></button>
+          <button id="view3DButton" type="button" title="نمایش سه‌بعدی"><i class="ti ti-box"></i></button>
+        </div>
+      </div>
+    </section>
+    <!-- منو چپ -->
+    <aside class="panel left-panel">
+      <div class="brand user-brand">
+        <span class="brand-icon">
+          <i class="ti ti-user"></i>
+        </span>
+        <div class="brand-text">
+          <span id="designerUserName">نام کاربر</span>
+          <small id="designerUserTitle">مشتری / مدیر</small>
+        </div>
+      </div>
+      <div class="panel-divider user-divider"></div>
+      <div class="left-category-grid">
+        <button class="category-button" data-modal="mullionDialog">
+          <img src="../icons/mullion.svg" alt="" />
+          <span><strong>مولین</strong></span>
+        </button>
+        <button class="category-button" data-modal="windowDialog">
+          <img src="../icons/window.svg" alt="" />
+          <span><strong>پنجره</strong></span>
+        </button>
+        <button class="category-button" data-modal="doorDialog">
+          <img src="../icons/door.svg" alt="" />
+          <span><strong>در</strong></span>
+        </button>
+        <button class="category-button" data-modal="panelDialog">
+          <img src="../icons/panel.svg" alt="" />
+          <span><strong>پنل</strong></span>
+        </button>
+        <button class="category-button" data-modal="otherDialog">
+          <img src="../icons/other.svg" alt="" />
+          <span><strong>سایر</strong></span>
+        </button>
+      </div>
+      <div class="panel-divider"></div>
+      <section class="card">
+        <div id="partSettings">
+          <p class="hint">برای تنظیم فریم یا شیشه، روی آن کلیک کنید.</p>
+        </div>
+        <!-- <button id="selectBtn" class="wide">حالت انتخاب</button> -->
+      </section>
+      <section class="card item-selection-card" id="itemSelectionCard" hidden>
+        <!-- <h3>انتخاب مشخصات آیتم</h3> -->
+        <div id="itemSelectionMenu"></div>
+      </section>
+      <!-- <div class="help-card">
+        <div>
+          <strong>راهنمای طراحی</strong>
+          <p>یک ابزار انتخاب کنید و سپس روی قسمت موردنظر در بوم کلیک کنید.</p>
+        </div>
+      </div> -->
+    </aside>
+  </main>
+  <!-- انواع مولین -->
+  <dialog id="mullionDialog" class="tool-dialog">
+    <div class="dialog-header">
+      <div>
+        <h2>ابزارهای مولین</h2>
+        <p class="modal-hint">یک ابزار انتخاب کنید و روی شیشه بزنید.</p>
+      </div>
+      <button class="close-dialog" data-close aria-label="بستن">×</button>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="mullion1">
+        <img src="../icons/svg/mullian/v-mullian-1.svg" alt="" />
+        مولین عمودی ۱
+      </button>
+      <button class="modal-tool" id="mullion2">
+        <img src="../icons/svg/mullian/v-mullian-2.svg" alt="" />
+        مولین عمودی ۲
+      </button>
+      <button class="modal-tool" id="mullion3">
+        <img src="../icons/svg/mullian/v-mullian-3.svg" alt="" />
+        مولین عمودی ۳
+      </button>
+      <button class="modal-tool" id="horizontalMullion1">
+        <img src="../icons/svg/mullian/h-mullian-1.svg" alt="" />
+        مولین افقی ۱
+      </button>
+      <button class="modal-tool" id="horizontalMullion2">
+        <img src="../icons/svg/mullian/h-mullian-2.svg" alt="" />
+        مولین افقی ۲
+      </button>
+      <button class="modal-tool" id="horizontalMullion3">
+        <img src="../icons/svg/mullian/h-mullian-3.svg" alt="" />
+        مولین افقی ۳
+      </button>
+      <button class="modal-tool" id="fullVerticalMullion">
+        <img src="../icons/svg/mullian/v-mullian-1.svg" alt="" />
+        مولین عمودی سراسر فریم
+      </button>
+      <button class="modal-tool" id="fullHorizontalMullion">
+        <img src="../icons/svg/mullian/h-mullian-1.svg" alt="" />
+        مولین افقی سراسر فریم
+      </button>
+    </div>
+  </dialog>
+  <!-- انواع پنجره -->
+  <dialog id="windowDialog" class="tool-dialog">
+    <div class="dialog-header">
+      <div>
+        <h2>ابزارهای پنجره</h2>
+        <p class="modal-hint">یک ابزار انتخاب کنید و روی شیشه بزنید.</p>
+      </div>
+      <button class="close-dialog" data-close aria-label="بستن">×</button>
+    </div>
+    <!-- پنجره تک حالته -->
+    <div class="window-section-title">
+      <strong>پنجره تک حالته</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="leftOpenBtn">
+        <img src="../icons/svg/window/window-simple-right.svg" alt="چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="rightOpenBtn">
+        <img src="../icons/svg/window/window-simple-left.svg" alt="راست بازشو" />
+        راست بازشو
+      </button>
+      <button class="modal-tool" id="topOpenBtn">
+        <img src="../icons/svg/window/window-simple-top.svg" alt="بالا بازشو" />
+        بالا بازشو
+      </button>
+      <button class="modal-tool" id="bottomOpenBtn">
+        <img src="../icons/svg/window/window-simple-bottom.svg" alt="پایین بازشو" />
+        پایین بازشو
+      </button>
+    </div>
+    <!-- پنجره دو حالته -->
+    <div class="window-section-title">
+      <strong>پنجره دو حالته</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="dualRightBtn">
+        <img src="../icons/svg/window/window-dual-right.svg" alt="چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="dualLeftBtn">
+        <img src="../icons/svg/window/window-dual-left.svg" alt="راست بازشو" />
+        راست بازشو
+      </button>
+      <button class="modal-tool" id="dualSimpleBtn">
+        <img src="../icons/svg/window/window-simple.svg" alt="پنجره ساده" />
+        ساده
+      </button>
+    </div>
+    <!-- پنجره محوری -->
+    <div class="window-section-title">
+      <strong>پنجره محوری</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="radialLeftBtn">
+        <img src="../icons/svg/window/window-radial-left.svg" alt="چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="radialRightBtn">
+        <img src="../icons/svg/window/window-radial-right.svg" alt="راست بازشو" />
+        راست بازشو
+      </button>
+      <button class="modal-tool" id="radialTopBtn">
+        <img src="../icons/svg/window/window-radial-top.svg" alt="بالا بازشو" />
+        بالا بازشو
+      </button>
+      <button class="modal-tool" id="radialBottomBtn">
+        <img src="../icons/svg/window/window-radial-bottom.svg" alt="پایین بازشو" />
+        پایین بازشو
+      </button>
+    </div>
+    <!-- پنجره فولکس واگنی -->
+    <div class="window-section-title">
+      <strong>پنجره فولکس واگنی</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="volkswagenRightBtn">
+        <img src="../icons/svg/window/window-volkswagen-right.svg" alt="چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="volkswagenLeftBtn">
+        <img src="../icons/svg/window/window-volkswagen-left.svg" alt="راست بازشو" />
+        راست بازشو
+      </button>
+    </div>
+    <!-- پنجره فرانسوی -->
+    <div class="window-section-title">
+      <strong>پنجره فرانسوی</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="frenchSimpleLeftBtn">
+        <img src="../icons/svg/window/window-french-simple-left.svg" alt="ساده چپ بازشو" />
+        ساده چپ بازشو
+      </button>
+      <button class="modal-tool" id="frenchSimpleRightBtn">
+        <img src="../icons/svg/window/window-french-simple-right.svg" alt="ساده راست بازشو" />
+        ساده راست بازشو
+      </button>
+      <button class="modal-tool" id="frenchDualLeftBtn">
+        <img src="../icons/svg/window/window-french-dual-left.svg" alt="دوحالته چپ بازشو" />
+        دوحالته چپ بازشو
+      </button>
+      <button class="modal-tool" id="frenchDualRightBtn">
+        <img src="../icons/svg/window/window-french-dual-right.svg" alt="دوحالته راست بازشو" />
+        دوحالته راست بازشو
+      </button>
+    </div>
+  </dialog>
+  <!-- انواع در -->
+  <dialog id="doorDialog" class="tool-dialog">
+    <div class="dialog-header">
+      <div>
+        <h2>ابزارهای درب</h2>
+        <p class="modal-hint">یک ابزار انتخاب کنید و روی شیشه بزنید.</p>
+      </div>
+      <button class="close-dialog" data-close aria-label="بستن">×</button>
+    </div>
+    <div class="window-section-title">
+      <strong>درب تک حالته</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="doorSingleLeftBtn">
+        <img src="../icons/svg/door/door-simple-right.svg" alt="در تک حالته چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="doorSingleRightBtn">
+        <img src="../icons/svg/door/door-simple-left.svg" alt="در تک حالته راست بازشو" />
+        راست بازشو
+      </button>
+    </div>
+    <div class="window-section-title">
+      <strong>درب دو حالته</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="doorDualLeftBtn">
+        <img src="../icons/svg/door/door-dual-left.svg" alt="در دو حالته چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="doorDualRightBtn">
+        <img src="../icons/svg/door/door-dual-right.svg" alt="در دو حالته چپ بازشو" />
+        راست بازشو
+      </button>
+    </div>
+    <div class="window-section-title">
+      <strong>درب فرانسوی</strong>
+      <span></span>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="frenchDoorSingleLeftBtn">
+        <img src="../icons/svg/door/door-french-simple-left.svg" alt="در فرانسوی تک حالته چپ بازشو" />
+        چپ بازشو
+      </button>
+      <button class="modal-tool" id="frenchDoorSingleRightBtn">
+        <img src="../icons/svg/door/door-french-simple-right.svg" alt="در فرانسوی تک حالته راست بازشو" />
+        راست بازشو
+      </button>
+      <button class="modal-tool" id="frenchDoorDualLeftBtn">
+        <img src="../icons/svg/door/door-french-dual-left.svg" alt="در فرانسوی دو حالته چپ بازشو" />
+        دوحالته چپ بازشو
+      </button>
+      <button class="modal-tool" id="frenchDoorDualRightBtn">
+        <img src="../icons/svg/door/door-french-dual-right.svg" alt="در فرانسوی دو حالته راست بازشو" />
+        دو حالته راست بازشو
+      </button>
+    </div>
+  </dialog>
+  <!-- انواع پنل -->
+  <dialog id="panelDialog" class="tool-dialog">
+    <div class="dialog-header">
+      <div>
+        <h2>ابزارهای پنل</h2>
+        <p>نوع پنل را انتخاب کنید و روی شیشه فریم اصلی کلیک کنید.</p>
+      </div>
+      <button class="close-dialog" data-close aria-label="بستن">×</button>
+    </div>
+    <div class="modal-grid">
+      <button type="button" class="modal-tool" id="verticalPanelBtn">
+        <img src="../icons/svg/panel/panel-vertical.svg" alt="پنل عمودی" />
+        پنل عمودی
+      </button>
+      <button type="button" class="modal-tool" id="horizontalPanelBtn">
+        <img src="../icons/svg/panel/panel-horizontal.svg" alt="پنل افقی" />
+        پنل افقی
+      </button>
+    </div>
+  </dialog>
+  <!-- سایر -->
+  <dialog id="otherDialog" class="tool-dialog">
+    <div class="dialog-header">
+      <div>
+        <h2>سایر ابزارها</h2>
+        <p>ابزارهای تکمیلی طراحی.</p>
+      </div>
+      <button class="close-dialog" data-close aria-label="بستن">×</button>
+    </div>
+    <div class="modal-grid">
+      <button class="modal-tool" id="addSideFrameBtn">
+        <img src="../icons/svg/other/add-side-frame.svg" alt="افزودن فریم کناری" />
+        افزودن فریم کناری
+      </button>
+      <button class="modal-tool" id="">
+        <img src="" alt="" />
+        به زودی
+      </button>
+      <button class="modal-tool" id="">
+        <img src="" alt="" />
+        به زودی
+      </button>
+      <!-- <button class="modal-tool" id="addSideFrameBtn">
+        <img src="../icons/svg/other/add-mesh.svg" alt="افزودن توری" />
+        افزودن توری
+      </button> -->
+    </div>
+  </dialog>
+  <!-- فرم مستطیل -->
+  <dialog id="newDialog" class="tool-dialog">
+    <form id="newForm">
+      <div class="dialog-header">
+        <h2>ساخت مستطیل جدید</h2>
+        <button type="button" class="close-dialog" data-close-new>×</button>
+      </div>
+      <div class="wd-form-grid">
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newItemNumber">شماره آیتم</label>
+          <input type="text" id="newItemNumber" class="wd-input-box" placeholder="مثال: 101">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newItemName">نام آیتم</label>
+          <input type="text" id="newItemName" class="wd-input-box" placeholder="مثال: پنجره دو لنگه">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newInstallationCode">کد نصب</label>
+          <input type="text" id="newInstallationCode" class="wd-input-box" placeholder="مثال: INS-101">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newSystem">سیستم</label>
+          <select id="newSystem" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newProfileId">پروفیل</label>
+          <select id="newProfileId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newProfileColor">رنگ</label>
+          <select id="newProfileColor" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newAccessoryId">یراق</label>
+          <select id="newAccessoryId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newGlassId">شیشه</label>
+          <select id="newGlassId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newCount">تعداد</label>
+          <input id="newCount" class="wd-input-box" type="number" min="1" max="20" value="1" required>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newWidthClearance">عرض بادخور (سانتی‌متر)</label>
+          <input id="newWidthClearance" class="wd-input-box" type="number" min="0" max="6000" value="0" required>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="newHeightClearance">ارتفاع بادخور (سانتی‌متر)</label>
+          <input id="newHeightClearance" class="wd-input-box" type="number" min="0" max="6000" value="0" required>
+        </div>
+      </div>
+      <div class="wd-nonrect-layout">
+        <div class="shape-preview-box">
+          <img id="fullShapeView" class="shape-preview-image" src="../icons/shapes/rectangle.svg" alt="پیش‌نمایش" />
+          <div class="height-line-top"></div>
+          <div class="height-line-bottom"></div>
+          <div class="width-line-left"></div>
+          <div class="width-line-right"></div>
+          <input type="number" name="newWidth" id="newWidth" class="shape-dimension-input shape-width-input"
+            placeholder="عرض" aria-label="عرض مستطیل" value="1000" />
+          <input type="number" name="newHeight" id="newHeight" class="shape-dimension-input shape-height-input"
+            placeholder="ارتفاع" aria-label="ارتفاع مستطیل" value="1000" />
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelNew">انصراف</button>
+        <button type="submit" id="createBtn" class="primary">ساخت مستطیل</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- فرم غیرمستطیل -->
+  <dialog id="polygonDialog" class="tool-dialog">
+    <form id="polygonForm">
+      <div class="dialog-header">
+        <h2>ساخت شکل هندسی</h2>
+        <button type="button" class="close-dialog" data-close>×</button>
+      </div>
+      <div class="wd-form-grid">
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonItemNumber">شماره آیتم</label>
+          <input type="text" id="polygonItemNumber" class="wd-input-box" placeholder="مثال: 101">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonItemName">نام آیتم</label>
+          <input type="text" id="polygonItemName" class="wd-input-box" placeholder="مثال: پنجره دو لنگه">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonInstallationCode">کد نصب</label>
+          <input type="text" id="polygonInstallationCode" class="wd-input-box" placeholder="مثال: INS-101">
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonSystem">سیستم</label>
+          <select id="polygonSystem" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonProfileId">پروفیل</label>
+          <select id="polygonProfileId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonProfileColor">رنگ</label>
+          <select id="polygonProfileColor" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonAccessoryId">یراق</label>
+          <select id="polygonAccessoryId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonGlassId">شیشه</label>
+          <select id="polygonGlassId" class="wd-select-box">
+            <option value="" data-placeholder="true">بارگذاری از مدیریت اطلاعات پایه...</option>
+          </select>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="polygonShapeCount">تعداد</label>
+          <input id="polygonShapeCount" class="wd-input-box" type="number" min="1" max="20" value="1" required>
+        </div>
+      </div>
+      <div class="wd-nonrect-layout polygon-editor-layout">
+        <div class="polygon-shape-catalog" aria-label="انتخاب شکل">
+          <section class="polygon-shape-group">
+            <h3>مثلث</h3>
+            <div class="polygon-shape-options">
+              <button type="button" class="polygon-shape-option is-selected" data-shape="triangle" data-preview-src="../icons/shapes/triangle.svg">
+                <img class="polygon-option-image" src="../icons/shapes/triangle.svg" alt="" />
+                <span>مثلث</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="triangle-inverted" data-preview-src="../icons/shapes/triangle_inverted.svg">
+                <img class="polygon-option-image" src="../icons/shapes/triangle_inverted.svg" alt="" />
+                <span>نیم‌مثلث / مثلث برعکس</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="arc_triangle" data-preview-src="../icons/shapes/arc_triangle.svg">
+                <img class="polygon-option-image" src="../icons/shapes/arc_triangle.svg" alt="" />
+                <span>مثلث قوسی</span>
+              </button>
+            </div>
+          </section>
+          <section class="polygon-shape-group">
+            <h3>دایره و منحنی</h3>
+            <div class="polygon-shape-options">
+              <button type="button" class="polygon-shape-option" data-shape="circle" data-preview-src="../icons/shapes/circle.svg">
+                <img class="polygon-option-image" src="../icons/shapes/circle.svg" alt="" />
+                <span>دایره</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="semicircle" data-preview-src="../icons/shapes/half_circle.svg">
+                <img class="polygon-option-image" src="../icons/shapes/half_circle.svg" alt="" />
+                <span>نیم‌دایره</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="ellipse" data-preview-src="../icons/shapes/circle.svg">
+                <img class="polygon-option-image" src="../icons/shapes/circle.svg" alt="" />
+                <span>بیضی</span>
+              </button>
+            </div>
+          </section>
+          <section class="polygon-shape-group">
+            <h3>چهارضلعی</h3>
+            <div class="polygon-shape-options">
+              <button type="button" class="polygon-shape-option" data-shape="trapezoid" data-preview-src="../icons/shapes/trapezoid.svg">
+                <img class="polygon-option-image" src="../icons/shapes/trapezoid.svg" alt="" />
+                <span>ذوزنقه</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="trapezoid-inverted" data-preview-src="../icons/shapes/trapezoid_reverse.svg">
+                <img class="polygon-option-image" src="../icons/shapes/trapezoid_reverse.svg" alt="" />
+                <span>ذوزنقه برعکس</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="parallelogram" data-preview-src="../icons/shapes/parallelogram_right.svg">
+                <img class="polygon-option-image" src="../icons/shapes/parallelogram_right.svg" alt="" />
+                <span>متوازی‌الاضلاع</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="parallelogram-inverted" data-preview-src="../icons/shapes/parallelogram_left.svg">
+                <img class="polygon-option-image" src="../icons/shapes/parallelogram_left.svg" alt="" />
+                <span>متوازی‌الاضلاع برعکس</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="rhombus" data-preview-src="../icons/shapes/polygon.svg">
+                <img class="polygon-option-image" src="../icons/shapes/polygon.svg" alt="" />
+                <span>لوزی</span>
+              </button>
+            </div>
+          </section>
+          <section class="polygon-shape-group">
+            <h3>چندضلعی</h3>
+            <div class="polygon-shape-options">
+              <button type="button" class="polygon-shape-option" data-shape="pentagon" data-preview-src="../icons/shapes/polygon.svg">
+                <img class="polygon-option-image" src="../icons/shapes/polygon.svg" alt="" />
+                <span>پنج‌ضلعی</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="hexagon" data-preview-src="../icons/shapes/polygon.svg">
+                <img class="polygon-option-image" src="../icons/shapes/polygon.svg" alt="" />
+                <span>شش‌ضلعی</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="heptagon" data-preview-src="../icons/shapes/polygon.svg">
+                <img class="polygon-option-image" src="../icons/shapes/polygon.svg" alt="" />
+                <span>هفت‌ضلعی</span>
+              </button>
+              <button type="button" class="polygon-shape-option" data-shape="octagon" data-preview-src="../icons/shapes/polygon.svg">
+                <img class="polygon-option-image" src="../icons/shapes/polygon.svg" alt="" />
+                <span>هشت‌ضلعی</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="shape-preview-box polygon-preview-box">
+          <img id="polygonShapePreview" class="shape-preview-image" src="../icons/shapes/triangle.svg" data-selected-shape="triangle" alt="پیش‌نمایش شکل انتخاب‌شده" />
+          <div class="height-line-top"></div><div class="height-line-bottom"></div><div class="width-line-left"></div><div class="width-line-right"></div>
+          <label class="polygon-dimension-label polygon-width-label" for="polygonShapeWidth">عرض (سانتی‌متر)</label>
+          <input id="polygonShapeWidth" class="shape-dimension-input shape-width-input" type="number" min="200" max="6000" value="1000" required />
+          <label class="polygon-dimension-label polygon-height-label" for="polygonShapeHeight">ارتفاع (سانتی‌متر)</label>
+          <input id="polygonShapeHeight" class="shape-dimension-input shape-height-input" type="number" min="200" max="6000" value="1000" required />
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelPolygon">انصراف</button>
+        <button type="submit" class="primary">ساخت شکل</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- فرم افزودن فریم کناره -->
+  <dialog id="sideFrameDialog" class="tool-dialog">
+    <form id="sideFrameForm">
+      <div class="dialog-header">
+        <h2>افزودن فریم کناری</h2><button type="button" class="close-dialog" data-close>×</button>
+      </div>
+      <div class="wd-form-grid side-frame-form-grid">
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="sideFrameWidth">عرض (سانتی‌متر)</label>
+          <input class="wd-input-box" id="sideFrameWidth" type="number" min="30" max="6000" value="500" required>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="sideFrameHeight">ارتفاع (سانتی‌متر)</label>
+          <input class="wd-input-box" id="sideFrameHeight" type="number" min="30" max="6000" value="1000" required>
+        </div>
+        <div class="wd-form-line">
+          <label class="wd-form-label" for="sideFrameDirection">جهت فریم</label>
+          <select class="wd-select-box" id="sideFrameDirection">
+            <option value="right">سمت راست</option>
+            <option value="bottom">پایین</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-actions"><button type="button" id="cancelSideFrameBtn">لغو</button><button type="submit"
+          class="primary">افزودن</button></div>
+    </form>
+  </dialog>
+  <!-- مدال سه بعدی -->
+  <div id="myModal" class="modal" aria-hidden="true">
+    <div class="modal-content wd-3d-modal-content">
+      <div class="dialog-header wd-3d-modal-header">
+        <div>
+          <h2>نمایش سه‌بعدی</h2>
+        </div>
+        <button type="button" class="wd-3d-close-btn close close-dialog" title="بستن" aria-label="بستن">×</button>
+      </div>
+      
+      <div class="wd-3d-modal-body">
+        <div class="wd-3d-modal-actions">
+        <button type="button" class="wd-3d-preview-btn wd-3d-fullscreen-toggle" id="wd3DFullscreenToggle" title="تمام‌صفحه" aria-label="تمام‌صفحه" aria-pressed="false">
+          <i class="ti ti-maximize"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DThemeToggle" title="حالت تاریک" aria-label="حالت تاریک" aria-pressed="false">
+          <i class="ti ti-moon"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn wd-3d-floor-btn" id="wd3DFloorToggle" title="تغییر کف شطرنجی (۱ از ۳)" aria-label="تغییر کف شطرنجی (۱ از ۳)">
+          <i class="ti ti-grid-dots"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DPreviewButton" title="پیش‌نمایش" aria-label="پیش‌نمایش">
+          <i class="ti ti-video"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DRotateRightButton" title="چرخش راست ۱۸۰ درجه" aria-label="چرخش راست ۱۸۰ درجه">
+          <i class="ti ti-rotate-clockwise-2"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DRotateLeftButton" title="چرخش چپ ۱۸۰ درجه" aria-label="چرخش چپ ۱۸۰ درجه">
+          <i class="ti ti-rotate-2"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DRotateUpButton" title="چرخش بالا ۹۰ درجه" aria-label="چرخش بالا ۹۰ درجه">
+          <i class="ti ti-arrow-up"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DRotateDownButton" title="چرخش پایین ۹۰ درجه" aria-label="چرخش پایین ۹۰ درجه">
+          <i class="ti ti-arrow-down"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DZoomInButton" title="زوم نزدیک" aria-label="زوم نزدیک">
+          <i class="ti ti-zoom-in"></i>
+        </button>
+        <button type="button" class="wd-3d-preview-btn" id="wd3DZoomOutButton" title="زوم دور" aria-label="زوم دور">
+          <i class="ti ti-zoom-out"></i>
+        </button>
+      </div>
+        <div id="3d" class="wd-3d-view"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+(function(){
+  const button = document.getElementById('designerThemeToggle');
+  if (!button) return;
+  const label = button.querySelector('.designer-theme-label');
+  const icon = button.querySelector('.designer-theme-icon i');
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark-theme', dark);
+    document.body.classList.toggle('dark-theme', dark);
+    if (label) label.textContent = dark ? 'حالت روشن' : 'حالت تاریک';
+    if (icon) icon.className = dark ? 'ti ti-sun' : 'ti ti-moon';
+    button.setAttribute('aria-pressed', String(dark));
+    document.dispatchEvent(new Event('designer-theme-change'));
+  }
+  let dark = document.documentElement.classList.contains('dark-theme');
+  try { dark = localStorage.getItem('dashboard-theme') === 'dark'; } catch(e) {}
+  applyTheme(dark);
+  button.addEventListener('click', function(){
+    dark = !document.body.classList.contains('dark-theme');
+    applyTheme(dark);
+    try { localStorage.setItem('dashboard-theme', dark ? 'dark' : 'light'); } catch(e) {}
+  });
+})();
+</script>
+<script>
+  (function () {
+    const profile = window.AyegAuth?.getProfile();
+    const user = window.AyegAuth?.getCurrentUser();
+    if (!profile) return;
+    const dashboardLink = document.getElementById('settingsBtn');
+    if (dashboardLink) dashboardLink.href = './dashboard.html';
+    const name = document.getElementById('designerUserName');
+    const title = document.getElementById('designerUserTitle');
+    if (name) name.textContent = profile.fullName || 'نام کاربر';
+    if (title) title.textContent = user?.role === 'admin' ? 'مدیر سایت' : 'مشتری';
+  })();
+</script>
+<script type="module" src="../js/design/main.js"></script>
+  <script>
+    const projectInfo =
+      sessionStorage.getItem("projectInfo");
+    if (projectInfo) {
+      const projectData =
+        JSON.parse(projectInfo);
+      const projectDisplayName =
+        document.getElementById(
+          "projectDisplayName"
+        );
+      if (
+        projectDisplayName &&
+        projectData.projectName
+      ) {
+        projectDisplayName.textContent =
+          projectData.projectName;
+      }
+    }
+  </script>
+
+<script>
+/* Keep the large preview on the LEFT in sync with the selected SVG in the shape catalog. */
+(function () {
+  const catalogSelector = '.polygon-shape-catalog';
+  document.addEventListener('click', function (event) {
+    const option = event.target.closest(catalogSelector + ' .polygon-shape-option[data-shape]');
+    if (!option) return;
+    const dialog = option.closest('#polygonDialog');
+    if (!dialog) return;
+    const preview = dialog.querySelector('#polygonShapePreview');
+    const source = option.dataset.previewSrc || option.querySelector('.polygon-option-image')?.getAttribute('src');
+    if (preview && source) {
+      preview.setAttribute('src', source);
+      preview.dataset.selectedShape = option.dataset.shape || '';
+    }
+    dialog.querySelectorAll('.polygon-shape-option').forEach(function (item) {
+      const selected = item === option;
+      item.classList.toggle('is-selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    dialog.dispatchEvent(new CustomEvent('polygon-shape-preview-change', {
+      bubbles: true, detail: { shape: option.dataset.shape, image: source }
+    }));
+  });
+})();
+</script>
+
+</body>
+
+</html>

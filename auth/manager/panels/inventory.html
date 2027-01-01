@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انبارگردانی | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css"><link rel="stylesheet" href="../../css/theme.css"><link rel="stylesheet" href="../../css/panel-design.css">
+</head>
+<body class="dashboard-body panel-page">
+  <script>try { if (localStorage.getItem('dashboard-theme') === 'dark') document.body.classList.add('dark-theme'); } catch (error) {}</script>
+  <main class="panel-container">
+    <section class="panel-title"><div class="panel-title-text"><h2>انبارگردانی</h2><p>ثبت کالا، کنترل موجودی، گردش ورود و خروج و هشدار کمبود انبار</p></div><a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></section>
+    <section class="panel-kpis panel-kpis-four">
+      <div class="panel-kpi"><span>تعداد اقلام انبار</span><strong id="invKpiCount">۰</strong></div>
+      <div class="panel-kpi"><span>اقلام زیر حداقل</span><strong id="invKpiLow">۰</strong></div>
+      <div class="panel-kpi"><span>ارزش تقریبی موجودی</span><strong id="invKpiValue">۰ تومان</strong></div>
+      <div class="panel-kpi"><span>تعداد گردش ثبت‌شده</span><strong id="invKpiMoves">۰</strong></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>فهرست کالاها</h3><small id="inventoryCount">۰ قلم</small></div><button class="panel-btn primary" id="addItemBtn" type="button">ثبت کالای جدید</button></div>
+      <div class="panel-toolbar inventory-toolbar">
+        <div class="panel-search-group"><input class="panel-field search" id="inventorySearch" placeholder="جستجو در نام، کد یا دسته کالا..." aria-label="جستجو در کالاها"><button class="panel-btn primary" id="inventorySearchBtn" type="button">جست‌وجو</button></div>
+        <div class="panel-filter-group"><button class="panel-btn is-active" data-stock-filter="all" type="button">همه کالاها</button><button class="panel-btn" data-stock-filter="low" type="button">کم‌موجود</button></div>
+      </div>
+      <div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>نام کالا</th><th>دسته‌بندی</th><th>کد کالا</th><th>موجودی</th><th>حداقل</th><th>واحد</th><th>قیمت واحد</th><th>ارزش موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>گردش انبار</h3><small id="movementCount">۰ گردش</small></div><button class="panel-btn primary" id="addMovementBtn" type="button">ثبت ورود / خروج</button></div>
+      <div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>تاریخ</th><th>نام کالا</th><th>نوع گردش</th><th>مقدار</th><th>موجودی پس از عملیات</th><th>شرح</th></tr></thead><tbody id="movementBody"></tbody></table></div>
+      <p class="panel-note">ثبت ورود و خروج، موجودی کالا را به‌روزرسانی می‌کند. موجودی کمتر از صفر مجاز نیست. اطلاعات در حافظه همین مرورگر ذخیره می‌شود.</p>
+    </section>
+  </main>
+
+  <div class="panel-modal" id="itemModal" aria-hidden="true"><div class="panel-modal-box"><div class="panel-modal-head"><h3 id="itemModalTitle">ثبت کالای جدید</h3><button type="button" class="wd-3d-close-btn close close-dialog" data-close-modal="itemModal" title="بستن" aria-label="بستن">×</button></div><form id="itemForm"><div class="panel-form-grid">
+    <div class="panel-form-field"><label for="itemTitle">نام کالا</label><input class="panel-field" id="itemTitle" required></div>
+    <div class="panel-form-field"><label for="itemCategory">دسته‌بندی</label><select class="panel-field" id="itemCategory" required><option value="پروفیل">پروفیل</option><option value="شیشه">شیشه</option><option value="یراق‌آلات">یراق‌آلات</option><option value="ابزار و مصرفی">ابزار و مصرفی</option><option value="سایر">سایر</option></select></div>
+    <div class="panel-form-field"><label for="itemCode">کد کالا</label><input class="panel-field" id="itemCode"></div>
+    <div class="panel-form-field"><label for="itemUnit">واحد</label><select class="panel-field" id="itemUnit"><option>عدد</option><option>شاخه</option><option>متر</option><option>متر مربع</option><option>کیلوگرم</option><option>بسته</option></select></div>
+    <div class="panel-form-field"><label for="itemStock">موجودی اولیه</label><input class="panel-field" id="itemStock" type="number" min="0" step="0.01" value="0" required></div>
+    <div class="panel-form-field"><label for="itemMinimum">حداقل موجودی</label><input class="panel-field" id="itemMinimum" type="number" min="0" step="0.01" value="0" required></div>
+    <div class="panel-form-field"><label for="itemPrice">قیمت واحد (تومان)</label><input class="panel-field" id="itemPrice" type="number" min="0" step="1" value="0"></div>
+    <div class="panel-form-field"><label for="itemLocation">محل نگهداری / قفسه</label><input class="panel-field" id="itemLocation" placeholder="مثلاً قفسه A2"></div>
+    <div class="panel-form-field wide"><label for="itemNote">توضیحات</label><textarea class="panel-field" id="itemNote" rows="2"></textarea></div>
+  </div><div class="panel-modal-actions"><button class="panel-btn primary" type="submit">ذخیره کالا</button></div></form></div></div>
+
+  <div class="panel-modal" id="movementModal" aria-hidden="true"><div class="panel-modal-box"><div class="panel-modal-head"><h3>ثبت گردش انبار</h3><button type="button" class="wd-3d-close-btn close close-dialog" data-close-modal="movementModal" title="بستن" aria-label="بستن">×</button></div><form id="movementForm"><div class="panel-form-grid">
+    <div class="panel-form-field wide"><label for="movementItem">کالا</label><select class="panel-field" id="movementItem" required></select></div>
+    <div class="panel-form-field"><label for="movementType">نوع عملیات</label><select class="panel-field" id="movementType"><option value="in">ورود به انبار</option><option value="out">خروج از انبار</option><option value="adjust">اصلاح موجودی واقعی</option></select></div>
+    <div class="panel-form-field"><label for="movementQuantity">مقدار</label><input class="panel-field" id="movementQuantity" type="number" min="0" step="0.01" required></div>
+    <div class="panel-form-field"><label for="movementDate">تاریخ</label><input class="panel-field" id="movementDate" type="date" required></div>
+    <div class="panel-form-field wide"><label for="movementNote">شرح / علت گردش</label><textarea class="panel-field" id="movementNote" rows="2" placeholder="خرید، مصرف در پروژه، اصلاح شمارش و ..."></textarea></div>
+  </div><div class="panel-modal-actions"><button class="panel-btn primary" type="submit">ثبت گردش</button></div></form></div></div>
+  <script src="../../js/auth.js"></script>
+  <script>if (!window.AyegAuth.requireAuth('../../login.html', ['admin'])) throw new Error('دسترسی مدیر سایت لازم است.');</script>
+  <script src="./inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بهینه‌سازی برش پروفیل | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css"><link rel="stylesheet" href="../../css/theme.css"><link rel="stylesheet" href="../../css/panel-design.css">
+</head>
+<body class="dashboard-body panel-page">
+  <script>try { if (localStorage.getItem('dashboard-theme') === 'dark') document.body.classList.add('dark-theme'); } catch (error) {}</script>
+  <main class="panel-container">
+    <section class="panel-title"><div class="panel-title-text"><h2>بهینه‌سازی برش پروفیل</h2><p>محاسبه تعداد شاخه، چیدمان برش‌ها و مقدار پرت با درنظرگرفتن ضخامت تیغه</p></div><a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></section>
+    <section class="panel-kpis panel-kpis-four">
+      <div class="panel-kpi"><span>تعداد قطعات</span><strong id="kpiPieces">۰</strong></div>
+      <div class="panel-kpi"><span>شاخه موردنیاز</span><strong id="kpiBars">۰</strong></div>
+      <div class="panel-kpi"><span>پرت کل</span><strong id="kpiWaste">۰ میلی‌متر</strong></div>
+      <div class="panel-kpi"><span>درصد استفاده مفید</span><strong id="kpiEfficiency">۰٪</strong></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>مشخصات سفارش و قطعات</h3><small>طول هر قطعه را به میلی‌متر وارد کنید؛ برای تعداد از قالب طول×تعداد استفاده کنید.</small></div></div>
+      <form id="cutForm" class="tool-form">
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="orderName">نام سفارش</label><input class="panel-field" id="orderName" required placeholder="مثلاً پروژه واحد ۱۲"></div>
+          <div class="panel-form-field"><label for="profileName">نوع پروفیل</label><input class="panel-field" id="profileName" required placeholder="مثلاً فریم، لنگه یا مولین"></div>
+          <div class="panel-form-field"><label for="barLength">طول شاخه (میلی‌متر)</label><input class="panel-field" id="barLength" type="number" min="1" value="6000" required></div>
+          <div class="panel-form-field"><label for="kerf">عرض تیغه برش (میلی‌متر)</label><input class="panel-field" id="kerf" type="number" min="0" step="0.1" value="3" required></div>
+          <div class="panel-form-field tool-field-wide"><label for="cutLengths">طول قطعات (مثلاً ۱۲۰۰×۲، ۸۵۰×۳، ۶۰۰)</label><textarea class="panel-field" id="cutLengths" rows="4" required placeholder="۱۲۰۰×۲، ۸۵۰×۳، ۶۰۰"></textarea><small class="panel-help">بین قطعات ویرگول بگذارید. عدد بعد از × تعداد همان قطعه است. واحد همه اندازه‌ها میلی‌متر است.</small></div>
+          <div class="panel-form-field tool-field-wide"><label for="cutNote">توضیحات</label><textarea class="panel-field" id="cutNote" rows="2" placeholder="توضیحات اختیاری سفارش"></textarea></div>
+        </div>
+        <div class="tool-actions"><button class="panel-btn primary" type="submit">محاسبه بهینه برش</button><button class="panel-btn" id="clearCutForm" type="button">پاک‌کردن فرم</button></div>
+      </form>
+    </section>
+    <section class="panel-card" id="cutResult" hidden>
+      <div class="panel-section-head"><div><h3>نتیجه چیدمان برش پروفیل</h3><small id="cutResultCaption"></small></div><button class="panel-btn primary" id="saveCutResult" type="button">ذخیره محاسبه</button></div>
+      <div id="cutResultSummary" class="result-summary-grid"></div>
+      <div id="cutBars" class="cut-bars-list"></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>سوابق محاسبات</h3><small id="historyCount">۰ محاسبه</small></div></div>
+      <div class="panel-toolbar"><div class="panel-search-group"><input class="panel-field search" id="historySearch" placeholder="جستجو در سوابق..." aria-label="جستجو در سوابق"><button class="panel-btn primary" id="historySearchBtn" type="button">جست‌وجو</button></div></div>
+      <div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>سفارش</th><th>نوع پروفیل</th><th>تعداد قطعات</th><th>شاخه مصرفی</th><th>پرت (میلی‌متر)</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+    </section>
+  </main>
+  <script src="../../js/auth.js"></script>
+  <script>if (!window.AyegAuth.requireAuth('../../login.html', ['admin'])) throw new Error('دسترسی مدیر سایت لازم است.');</script>
+  <script src="./profile-cutting.js"></script>
+</body>
+</html>

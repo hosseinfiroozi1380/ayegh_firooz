@@ -1,0 +1,797 @@
+/* سیستم طراحی یکپارچه عایق فیروز */
+:root {
+  --app-blue: #3478ed;
+  --app-blue-hover: #245fce;
+  --app-bg: #f4f7fc;
+  --app-surface: #ffffff;
+  --app-soft: #f7f9fd;
+  --app-line: #e5eaf2;
+  --app-text: #202b40;
+  --app-muted: #8793a7;
+  --app-shadow: 0 12px 34px rgba(25, 40, 65, .08);
+}
+html, body { font-family: "IRANSansWeb", Tahoma, Arial, sans-serif; }
+body { transition: background-color .22s ease, color .22s ease; }
+body:not(.dark-theme) { background-color: var(--app-bg); }
+body.dashboard-body:not(.dark-theme) { background: var(--app-bg) !important; }
+.page { background-color: transparent; }
+button, input, select, textarea { font-family: inherit; }
+
+/* پیام‌های مشترک؛ موفقیت و خطا با ظاهر یکسان و فقط متن */
+.message,
+.project-message {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  color: #315b91;
+  background: #eef4fc;
+  border: 1px solid #d4e0f0;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.message.show,
+.project-message.show { display: flex; }
+
+.message.success,
+.message.error,
+.message.warning,
+.message.info,
+.project-message.success,
+.project-message.error,
+.project-message.warning,
+.project-message.info {
+  color: #315b91;
+  background: #eef4fc;
+  border-color: #d4e0f0;
+}
+
+.project-message.is-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2147483647;
+  width: min(520px, calc(100vw - 32px));
+  min-height: 0;
+  margin: 0;
+  padding: 15px 18px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 14px 40px rgba(25, 45, 80, .12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.project-message.is-toast.show {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+
+.dark-theme .message,
+.dark-theme .message.success,
+.dark-theme .message.error,
+.dark-theme .message.warning,
+.dark-theme .message.info,
+.dark-theme .project-message,
+.dark-theme .project-message.success,
+.dark-theme .project-message.error,
+.dark-theme .project-message.warning,
+.dark-theme .project-message.info {
+  color: #dbeafe;
+  background: #202e43;
+  border-color: #3a516f;
+  box-shadow: none;
+}
+
+.message-icon { display: none !important; }
+
+body:not(.dashboard-body) #loginForm .message {
+  display: none;
+  min-height: 44px;
+  margin-top: 11px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+}
+
+body:not(.dashboard-body) #loginForm .message.show { display: flex; }
+
+body:not(.dashboard-body) #loginForm .message.error,
+body:not(.dashboard-body) #loginForm .message.success {
+  color: #315b91;
+  background: #eef4fc;
+  border: 1px solid #d4e0f0;
+}
+
+body.dark-theme:not(.dashboard-body) #loginForm .message.error,
+body.dark-theme:not(.dashboard-body) #loginForm .message.success {
+  color: #dbeafe;
+  background: #202e43;
+  border-color: #3a516f;
+}
+
+.shared-theme-toggle {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  left: 18px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: #344158;
+  background: rgba(255,255,255,.94);
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(25,40,65,.09);
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+  backdrop-filter: blur(10px);
+}
+.shared-theme-toggle:hover { color: var(--app-blue); border-color: #b9cdf2; transform: translateY(-1px); }
+.shared-theme-toggle .theme-symbol { font-size: 17px; line-height: 1; }
+.login-card, .project-info-box {
+  border: 1px solid var(--app-line);
+  border-radius: 22px;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+.login-card { box-shadow: 0 18px 50px rgba(25,40,65,.09); }
+.project-info-wrapper {
+  background: var(--app-bg);
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+.project-info-box {
+  max-width: 760px;
+  padding: 30px;
+}
+.project-info-header { margin-bottom: 25px; }
+.project-info-title-text h2 { color: var(--app-blue); }
+.project-info-field input, .project-info-field select, .project-info-field textarea,
+.project-field input, .project-field select, .project-field textarea,
+#loginForm input {
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  background: #fbfcfe;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.project-info-field input:focus, .project-info-field select:focus, .project-info-field textarea:focus,
+.project-field input:focus, .project-field select:focus, .project-field textarea:focus,
+#loginForm input:focus {
+  border-color: var(--app-blue);
+  box-shadow: 0 0 0 3px rgba(52,120,237,.12);
+  outline: none;
+}
+.project-save-btn, .project-submit, #loginForm .submit {
+  background: var(--app-blue);
+  border-radius: 10px;
+}
+.project-save-btn:hover, .project-submit:hover, #loginForm .submit:hover { background: var(--app-blue-hover); }
+.dashboard-header, .dashboard-tool, .panel, .login-card, .project-info-box {
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+
+/* تم تاریک مشترک */
+html.dark-theme, html.dark-theme body,
+body.dark-theme {
+  --app-bg: #111a29;
+  --app-surface: #1b2738;
+  --app-soft: #202e42;
+  --app-line: #34435a;
+  --app-text: #e7edf7;
+  --app-muted: #a5b2c6;
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+html.dark-theme .page, body.dark-theme .page,
+html.dark-theme .project-info-wrapper, body.dark-theme .project-info-wrapper {
+  background-color: #111a29 !important;
+}
+html.dark-theme .login-card, body.dark-theme .login-card,
+html.dark-theme .project-info-box, body.dark-theme .project-info-box {
+  color: #e7edf7;
+  background: #1b2738 !important;
+  border-color: #34435a !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+html.dark-theme .login-card h1, body.dark-theme .login-card h1,
+html.dark-theme .project-info-title-text h2, body.dark-theme .project-info-title-text h2 {
+  color: #f1f5fb;
+}
+html.dark-theme .description, body.dark-theme .description,
+html.dark-theme .brand-sub, body.dark-theme .brand-sub,
+html.dark-theme .footer, body.dark-theme .footer,
+html.dark-theme .project-info-title-text p, body.dark-theme .project-info-title-text p {
+  color: #a5b2c6 !important;
+}
+html.dark-theme .project-info-field label, body.dark-theme .project-info-field label,
+html.dark-theme .project-field label, body.dark-theme .project-field label,
+html.dark-theme #loginForm label, body.dark-theme #loginForm label {
+  color: #dce5f2;
+}
+html.dark-theme .project-info-field input,
+html.dark-theme .project-info-field select,
+html.dark-theme .project-info-field textarea,
+html.dark-theme .project-field input,
+html.dark-theme .project-field select,
+html.dark-theme .project-field textarea,
+html.dark-theme #loginForm input,
+body.dark-theme .project-info-field input,
+body.dark-theme .project-info-field select,
+body.dark-theme .project-info-field textarea,
+body.dark-theme .project-field input,
+body.dark-theme .project-field select,
+body.dark-theme .project-field textarea,
+body.dark-theme #loginForm input {
+  color: #edf2fa !important;
+  background: #152235 !important;
+  border-color: #40516a !important;
+}
+html.dark-theme input::placeholder, html.dark-theme textarea::placeholder,
+body.dark-theme input::placeholder, body.dark-theme textarea::placeholder { color: #8493a8; }
+html.dark-theme .project-info-field select option,
+html.dark-theme .project-field select option,
+body.dark-theme .project-info-field select option,
+body.dark-theme .project-field select option { color: #edf2fa; background: #152235; }
+html.dark-theme .project-clear-btn, body.dark-theme .project-clear-btn,
+html.dark-theme .project-back, body.dark-theme .project-back {
+  color: #e7edf7;
+  background: #2b3a50;
+  border-color: #40516a !important;
+}
+html.dark-theme .shared-theme-toggle, body.dark-theme .shared-theme-toggle {
+  color: #f5d77e;
+  background: rgba(31,44,63,.96);
+  border-color: #40516a;
+}
+html.dark-theme .window-mark, body.dark-theme .window-mark { opacity: .12; }
+@media (max-width: 600px) {
+  .shared-theme-toggle { top: 10px; left: 10px; min-height: 36px; padding: 0 10px; font-size: 10px; }
+  .project-info-box { padding: 22px 16px; }
+}
+
+
+html:not(.dark-theme) body:not(.dashboard-body) .intro {
+  background: #ffffff !important;
+  color: #17243b;
+}
+
+html:not(.dark-theme) body:not(.dashboard-body) .page {
+  background: #ffffff !important;
+}
+
+html:not(.dark-theme) body:not(.dashboard-body) .brand-name,
+html:not(.dark-theme) body:not(.dashboard-body) .mini-brand strong {
+  color: #17243b !important;
+}
+
+html:not(.dark-theme) body:not(.dashboard-body) .brand-sub {
+  color: #68768d !important;
+}
+
+html.dark-theme body:not(.dashboard-body),
+html.dark-theme body:not(.dashboard-body) .intro,
+html.dark-theme body:not(.dashboard-body) .page {
+  background: #111a29 !important;
+  color: #e7edf7 !important;
+}
+
+html.dark-theme body:not(.dashboard-body) .login-card {
+  background: #1b2738 !important;
+  border-color: #34435a !important;
+  color: #e7edf7 !important;
+}
+
+html.dark-theme body:not(.dashboard-body) .brand-name,
+html.dark-theme body:not(.dashboard-body) .mini-brand strong,
+html.dark-theme body:not(.dashboard-body) .login-card h1 {
+  color: #f1f5fb !important;
+}
+
+html.dark-theme body:not(.dashboard-body) .brand-sub,
+html.dark-theme body:not(.dashboard-body) .mini-brand .brand-sub {
+  color: #a5b2c6 !important;
+}
+
+body:not(.dashboard-body) .intro,
+body:not(.dashboard-body) .page,
+body:not(.dashboard-body) .brand-name,
+body:not(.dashboard-body) .brand-sub,
+body:not(.dashboard-body) .login-card,
+body:not(.dashboard-body) .mini-brand strong {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+}
+
+
+/* اصلاح کادر ورودی‌های فرم پروژه در حالت تاریک */
+body.project-dashboard-body.dark-theme #projectForm .project-field input,
+body.project-dashboard-body.dark-theme #projectForm .project-field select,
+body.project-dashboard-body.dark-theme #projectForm .project-field textarea {
+  color: #edf2fa !important;
+  background-color: #152235 !important;
+  border: 1px solid #40516a !important;
+}
+
+body.project-dashboard-body.dark-theme #projectForm .project-field input:focus,
+body.project-dashboard-body.dark-theme #projectForm .project-field select:focus,
+body.project-dashboard-body.dark-theme #projectForm .project-field textarea:focus {
+  border-color: #3478ed !important;
+  box-shadow: 0 0 0 3px rgba(52, 120, 237, .16) !important;
+  outline: none !important;
+}
+
+
+/* مقیاس پایه هماهنگ صفحات اپلیکیشن */
+body { font-size: clamp(14px, .18vw + 13px, 15px); line-height: 1.75; }
+button, input, select, textarea { font-size: 14px; }
+.shared-theme-toggle { min-height: 42px; padding-inline: 13px; font-size: 12px; }
+.shared-theme-toggle .theme-symbol { font-size: 18px; }
+.login-card { max-width: 480px; }
+.project-info-box { max-width: 820px; padding: 32px; }
+.project-info-header { margin-bottom: 26px; }
+.project-info-field input, .project-info-field select, .project-info-field textarea,
+.project-field input, .project-field select, .project-field textarea,
+#loginForm input { min-height: 44px; font-size: 14px; }
+.project-save-btn, .project-submit, #loginForm .submit { min-height: 44px; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .project-info-wrapper { padding: 24px 14px; }
+  .project-info-box { width: min(100%, 680px); padding: 24px 18px; }
+}
+
+@media (max-width: 520px) {
+  .shared-theme-toggle { min-height: 38px; padding-inline: 10px; font-size: 11px; }
+  .project-info-box { padding: 20px 14px; }
+  .project-info-field input, .project-info-field select, .project-info-field textarea,
+  .project-field input, .project-field select, .project-field textarea,
+  #loginForm input { min-height: 42px; font-size: 13px; }
+  .project-save-btn, .project-submit, #loginForm .submit { min-height: 42px; font-size: 13px; }
+}
+
+/* پیام سیستم: متن راست‌چین و رنگ مستقل موفقیت / خطا با افکت شیشه‌ای */
+.message,
+.project-message {
+  direction: rtl !important;
+  text-align: right !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  font-weight: 400 !important;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+
+.message.success,
+.project-message.success {
+  color: #18764a !important;
+  background: rgba(222, 248, 232, .84) !important;
+  border: 1px solid rgba(72, 177, 111, .58) !important;
+  box-shadow: 0 8px 24px rgba(36, 132, 76, .08);
+}
+
+.message.error,
+.project-message.error {
+  color: #b42333 !important;
+  background: rgba(255, 229, 232, .86) !important;
+  border: 1px solid rgba(220, 82, 96, .58) !important;
+  box-shadow: 0 8px 24px rgba(177, 46, 61, .08);
+}
+
+.message.warning,
+.project-message.warning {
+  color: #8a5a12 !important;
+  background: rgba(255, 245, 218, .88) !important;
+  border: 1px solid rgba(211, 162, 67, .58) !important;
+}
+
+.message.info,
+.project-message.info {
+  color: #315b91 !important;
+  background: rgba(231, 241, 255, .88) !important;
+  border: 1px solid rgba(112, 157, 215, .54) !important;
+}
+
+/* جایگاه کادر پیام ثابت می‌ماند؛ فقط نوشته از راست چیده می‌شود */
+.project-message.is-toast {
+  direction: rtl !important;
+  text-align: right !important;
+  justify-content: flex-start !important;
+}
+
+body:not(.dashboard-body) #loginForm .message {
+  direction: rtl !important;
+  text-align: right !important;
+  justify-content: flex-start !important;
+}
+
+.dark-theme .message.success,
+.dark-theme .project-message.success {
+  color: #a4e9bd !important;
+  background: rgba(24, 112, 69, .24) !important;
+  border-color: rgba(83, 195, 132, .58) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.dark-theme .message.error,
+.dark-theme .project-message.error {
+  color: #ffb2ba !important;
+  background: rgba(139, 37, 49, .25) !important;
+  border-color: rgba(232, 104, 117, .58) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.dark-theme .message.warning,
+.dark-theme .project-message.warning {
+  color: #ffda9b !important;
+  background: rgba(137, 91, 27, .25) !important;
+  border-color: rgba(220, 168, 83, .55) !important;
+}
+
+.dark-theme .message.info,
+.dark-theme .project-message.info {
+  color: #c4dcff !important;
+  background: rgba(52, 100, 157, .25) !important;
+  border-color: rgba(111, 159, 216, .55) !important;
+}
+
+
+/* پیام موفقیت سبز شیشه‌ای و پیام خطا قرمز شیشه‌ای */
+.message.success,
+.project-message.success {
+  color: #167348 !important;
+  background: rgba(220, 252, 231, .76) !important;
+  border-color: rgba(74, 190, 121, .62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.message.error,
+.project-message.error {
+  color: #b42332 !important;
+  background: rgba(254, 226, 226, .76) !important;
+  border-color: rgba(225, 87, 99, .62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark-theme .message.success,
+.dark-theme .project-message.success {
+  color: #86efac !important;
+  background: rgba(20, 83, 45, .56) !important;
+  border-color: rgba(74, 222, 128, .48) !important;
+}
+
+.dark-theme .message.error,
+.dark-theme .project-message.error {
+  color: #fda4af !important;
+  background: rgba(127, 29, 29, .52) !important;
+  border-color: rgba(251, 113, 133, .48) !important;
+}
+
+.panel-inline-message.is-success { color: #167348; }
+.panel-inline-message.is-error { color: #b42332; }
+.dark-theme .panel-inline-message.is-success { color: #86efac; }
+.dark-theme .panel-inline-message.is-error { color: #fda4af; }
+
+body:not(.dashboard-body) #loginForm .message.success,
+body:not(.dashboard-body) #registerForm .message.success {
+  color: #167348 !important;
+  background: rgba(220, 252, 231, .76) !important;
+  border-color: rgba(74, 190, 121, .62) !important;
+}
+
+body:not(.dashboard-body) #loginForm .message.error,
+body:not(.dashboard-body) #registerForm .message.error {
+  color: #b42332 !important;
+  background: rgba(254, 226, 226, .76) !important;
+  border-color: rgba(225, 87, 99, .62) !important;
+}
+
+body.dark-theme:not(.dashboard-body) #loginForm .message.success,
+body.dark-theme:not(.dashboard-body) #registerForm .message.success {
+  color: #86efac !important;
+  background: rgba(20, 83, 45, .56) !important;
+  border-color: rgba(74, 222, 128, .48) !important;
+}
+
+body.dark-theme:not(.dashboard-body) #loginForm .message.error,
+body.dark-theme:not(.dashboard-body) #registerForm .message.error {
+  color: #fda4af !important;
+  background: rgba(127, 29, 29, .52) !important;
+  border-color: rgba(251, 113, 133, .48) !important;
+}
+
+.message,
+.project-message,
+body:not(.dashboard-body) #loginForm .message,
+body:not(.dashboard-body) #registerForm .message {
+  direction: rtl;
+  justify-content: flex-start;
+  text-align: right !important;
+}
+
+
+/* کلید تغییر پوسته داشبورد؛ عین کلید صفحه اصلی سایت */
+.dashboard-header-controls .shared-theme-toggle {
+  position: relative;
+  z-index: auto;
+  top: auto;
+  left: auto;
+  display: inline-block;
+  order: 1;
+  flex: 0 0 72px;
+  width: 72px;
+  min-width: 72px;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  direction: ltr;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #1769d2;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2589f4 0%, #075bc6 100%);
+  box-shadow: 0 3px 9px rgba(23, 105, 210, .2);
+  cursor: pointer;
+  font-size: 0;
+  line-height: 0;
+  transform: none;
+  transition: box-shadow .22s ease, background .22s ease;
+}
+
+.dashboard-header-controls .shared-theme-toggle::before,
+.dashboard-header-controls .shared-theme-toggle::after {
+  content: none;
+  display: none;
+}
+
+.dashboard-header-controls .theme-toggle-track-icon {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 100%;
+  color: rgba(255, 255, 255, .9);
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.dashboard-header-controls .theme-toggle-moon { left: 4px; }
+.dashboard-header-controls .theme-toggle-sun { right: 4px; }
+
+.dashboard-header-controls .theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #e9a51a;
+  background: linear-gradient(145deg, #fff 0%, #f5f8ff 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 7px rgba(9, 36, 76, .28);
+  transform: translateX(36px);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), color .2s ease;
+  pointer-events: none;
+}
+
+.dashboard-header-controls .theme-toggle-knob i {
+  position: absolute;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.dashboard-header-controls .theme-knob-sun { display: block; }
+.dashboard-header-controls .theme-knob-moon { display: none; }
+
+.dashboard-header-controls .shared-theme-toggle.is-dark .theme-toggle-knob {
+  color: #24436e;
+  transform: translateX(0);
+}
+
+.dashboard-header-controls .shared-theme-toggle.is-dark .theme-knob-sun { display: none; }
+.dashboard-header-controls .shared-theme-toggle.is-dark .theme-knob-moon { display: block; }
+
+.dashboard-header-controls .shared-theme-toggle:hover {
+  color: inherit;
+  border-color: #1769d2;
+  box-shadow: 0 5px 14px rgba(23, 105, 210, .32);
+  transform: none;
+}
+
+.dashboard-header-controls .shared-theme-toggle:focus-visible {
+  outline: 3px solid rgba(52, 120, 237, .32);
+  outline-offset: 3px;
+}
+
+.dark-theme .dashboard-header-controls .shared-theme-toggle {
+  background: linear-gradient(135deg, #164d8b 0%, #102e57 100%);
+  border-color: #3478c8;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .22);
+}
+
+.dark-theme .dashboard-header-controls .shared-theme-toggle:hover {
+  border-color: #3478c8;
+}
+
+.dark-theme .dashboard-header-controls .theme-toggle-track-icon {
+  color: rgba(255, 255, 255, .88);
+}
+
+@media (max-width: 1000px) {
+  .dashboard-header-controls .shared-theme-toggle {
+    flex: 0 0 52px;
+    width: 52px;
+    min-width: 52px;
+    height: 34px;
+    min-height: 34px;
+  }
+
+  .dashboard-header-controls .theme-toggle-knob {
+    top: 4px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    transform: translateX(22px);
+  }
+
+  .dashboard-header-controls .shared-theme-toggle.is-dark .theme-toggle-knob {
+    transform: translateX(0);
+  }
+
+  .dashboard-header-controls .theme-toggle-track-icon {
+    width: 22px;
+    font-size: 13px;
+  }
+
+  .dashboard-header-controls .theme-toggle-moon { left: 3px; }
+  .dashboard-header-controls .theme-toggle-sun { right: 3px; }
+}
+
+
+
+/* نمایش درست آیکون‌های کلید پوسته در داشبورد */
+body.dashboard-body .dashboard-header-controls .shared-theme-toggle .fa-solid {
+  font-family: "Font Awesome 6 Free" !important;
+  font-style: normal !important;
+  font-weight: 900 !important;
+}
+
+
+/* چیدمان پیام سیستم: آیکون متحرک سمت راست و متن دقیقاً کنار آن */
+.project-message.is-toast {
+  display: none;
+  flex-direction: row;
+  direction: rtl !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 12px;
+  width: min(540px, calc(100vw - 28px));
+  min-height: 72px;
+  padding: 13px 16px;
+  text-align: right !important;
+  line-height: 1.9;
+  border-radius: 16px;
+  box-shadow: 0 16px 42px rgba(20, 35, 58, .16);
+  transform: translate(-50%, calc(-50% + 8px));
+  transition: opacity .22s ease, visibility .22s ease, transform .22s ease;
+}
+
+.project-message.is-toast.show {
+  display: flex;
+  transform: translate(-50%, -50%);
+}
+
+.project-message-icon {
+  display: inline-flex !important;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .32);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.project-message-icon i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.project-message-text {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.95;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.project-message.success .project-message-icon i {
+  animation: projectMessageSuccess 1.7s ease-in-out infinite;
+}
+
+.project-message.error .project-message-icon i {
+  animation: projectMessageError 1.25s ease-in-out infinite;
+}
+
+.project-message.warning .project-message-icon i,
+.project-message.info .project-message-icon i {
+  animation: projectMessageAttention 1.8s ease-in-out infinite;
+}
+
+@keyframes projectMessageSuccess {
+  0%, 100% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.16) rotate(-9deg); }
+  65% { transform: scale(.96) rotate(5deg); }
+}
+
+@keyframes projectMessageError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-2px) rotate(-5deg); }
+  40%, 80% { transform: translateX(2px) rotate(5deg); }
+}
+
+@keyframes projectMessageAttention {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 520px) {
+  .project-message.is-toast {
+    gap: 10px;
+    width: calc(100vw - 24px);
+    min-height: 66px;
+    padding: 11px 13px;
+    border-radius: 14px;
+  }
+  .project-message-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .project-message-text {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-message-icon i { animation: none !important; }
+  .project-message.is-toast { transition: opacity .01ms, visibility .01ms, transform .01ms; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام | عایق فیروز</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="stylesheet" href="./css/pages-dashboard-style.css">
+  <link rel="stylesheet" href="./css/theme.css">
+</head>
+<body class="auth-form-body register-page">
+  <main class="page show register-page-wrap">
+    <section class="login-card register-card">
+      <div class="mini-brand">
+        <div class="brand-icon" aria-hidden="true"><img src="./icons/favicon.svg" alt=""></div>
+        <div class="brand-copy">
+          <strong>عایق فیروز</strong>
+          <div class="brand-sub">طراحی درب و پنجره دوجداره</div>
+        </div>
+      </div>
+      <h1>ایجاد حساب کاربری</h1>
+      <p class="description">برای ثبت‌نام، اطلاعات خود را وارد کنید.</p>
+      <form id="registerForm" novalidate>
+        <div class="register-form-grid">
+          <div class="register-field">
+            <label for="firstName">نام</label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="نام" required>
+          </div>
+          <div class="register-field">
+            <label for="lastName">نام خانوادگی</label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="نام خانوادگی" required>
+          </div>
+          <div class="register-field">
+            <label for="registerUsername">نام کاربری</label>
+            <input id="registerUsername" name="username" type="text" dir="ltr" autocomplete="username" placeholder="نام کاربری" required>
+          </div>
+          <div class="register-field">
+            <label for="email">ایمیل</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" required>
+          </div>
+          <div class="register-field">
+            <label for="phone">شماره تلفن</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="09123456789" required>
+          </div>
+          <div class="register-field">
+            <label for="registerRole">نقش کاربری</label>
+            <select id="registerRole" name="role" required>
+              <option value="" selected disabled>انتخاب نقش</option>
+              <option value="customer">مشتری</option>
+              <option value="admin">مدیر</option>
+            </select>
+          </div>
+          <div class="register-field">
+            <label for="registerPassword">رمز عبور</label>
+            <input id="registerPassword" name="password" type="password" dir="ltr" autocomplete="new-password" placeholder="حداقل ۸ نویسه" required>
+          </div>
+          <div class="register-field">
+            <label for="confirmPassword">تکرار رمز عبور</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="تکرار رمز عبور" required>
+          </div>
+        </div>
+        <button class="submit" id="registerSubmit" type="submit">ثبت‌نام</button>
+        <div class="message" id="registerMessage" role="status" aria-live="polite" aria-atomic="true"></div>
+        <a class="auth-switch-link" href="./login.html">حساب کاربری دارید؟ ورود</a>
+      </form>
+    </section>
+  </main>
+  <script src="./js/auth.js"></script>
+  <script src="./js/theme.js"></script>
+  <script src="./js/register.js"></script>
+</body>
+</html>

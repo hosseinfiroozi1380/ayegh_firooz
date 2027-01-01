@@ -1,0 +1,100 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>مشاهده پروژه | عایق فیروز</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <link rel="preload" href="../fonts/IRANSansWeb-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/panel-design.css">
+  <link rel="stylesheet" href="../css/view-project.css">
+  <script src="../js/auth.js"></script>
+  <script>
+    if (!window.AyegAuth || !window.AyegAuth.requireAuth('../login.html', ['customer'])) throw new Error('دسترسی این بخش مجاز نیست.');
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('dashboard-theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+        }
+      } catch (error) {}
+    })();
+  </script>
+</head>
+<body>
+  <script>
+    if (document.documentElement.classList.contains('dark-theme')) {
+      document.body.classList.add('dark-theme');
+    }
+  </script>
+  <main class="view-page">
+    <header class="view-header panel-surface">
+      <div class="view-brand">
+        <img src="../icons/favicon.svg" alt="لوگوی عایق فیروز" class="view-logo">
+        <div>
+          <div class="brand-name">عایق فیروز</div>
+          <div class="brand-caption">طراحی درب و پنجره</div>
+        </div>
+      </div>
+      <div class="view-title-wrap">
+        <h1>فاکتور اصلی و نهایی پروژه</h1>
+        <p class="view-customer-name" id="projectCustomerName">نام مشتری</p>
+        <small id="projectHeading">مشاهده مشخصات و طرح‌های پروژه</small>
+      </div>
+      <div class="view-actions">
+        <button class="view-button primary" id="printProjectInvoice" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+          دریافت PDF / چاپ
+        </button>
+        <a class="panel-back" href="./dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="project-summary panel-surface" aria-label="اطلاعات پروژه">
+      <div class="summary-grid" id="projectSummary"></div>
+    </section>
+
+    <section id="adminInvoiceEditor" class="admin-invoice-editor panel-surface" hidden aria-label="قیمت‌گذاری و صدور فاکتور"></section>
+
+    <section class="project-items panel-surface" aria-labelledby="itemsHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="itemsHeading">شرح اقلام و مشخصات طراحی</h2>
+          <p>برای دیدن تصویر کامل طرح و اندازه‌گذاری، دکمه مشاهده را بزنید.</p>
+        </div>
+        <span class="items-count" id="itemsCount">۰ آیتم</span>
+      </div>
+      <div class="item-list" id="projectItemsList" aria-live="polite"></div>
+      <div class="totals-grid" id="invoiceTotals"></div>
+      <p class="view-note">برای دریافت نسخه چاپی فاکتور، از دکمه دریافت PDF / چاپ استفاده کنید.</p>
+    </section>
+  </main>
+
+  <div class="design-modal" id="designPreviewModal" aria-hidden="true">
+    <div class="design-modal-backdrop" data-close-design-modal></div>
+    <section class="design-modal-panel" role="dialog" aria-modal="true" aria-labelledby="designModalTitle">
+      <header class="design-modal-header">
+        <div>
+          <h2 id="designModalTitle">تصویر بوم طراحی</h2>
+          <p>طرح همراه با خطوط اندازه‌گذاری</p>
+        </div>
+        <button type="button" class="modal-close-button" id="closeDesignModal" aria-label="بستن پنجره">×</button>
+      </header>
+      <div class="design-modal-image-wrap">
+        <img id="designModalImage" alt="تصویر بوم طراحی همراه با خطوط اندازه‌گذاری">
+      </div>
+    </section>
+  </div>
+
+  <section id="projectInvoicePrint" aria-label="نسخه آماده چاپ فاکتور"></section>
+  <script src="../js/view-project.js" defer></script>
+</body>
+</html>

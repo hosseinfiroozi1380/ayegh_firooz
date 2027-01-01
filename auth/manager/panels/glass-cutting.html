@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بهینه‌سازی برش شیشه | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css"><link rel="stylesheet" href="../../css/theme.css"><link rel="stylesheet" href="../../css/panel-design.css">
+</head>
+<body class="dashboard-body panel-page">
+  <script>try { if (localStorage.getItem('dashboard-theme') === 'dark') document.body.classList.add('dark-theme'); } catch (error) {}</script>
+  <main class="panel-container">
+    <section class="panel-title"><div class="panel-title-text"><h2>بهینه‌سازی برش شیشه</h2><p>چیدمان قطعات روی جام، محاسبه تعداد جام و بررسی بهره‌وری سطح</p></div><a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></section>
+    <section class="panel-kpis panel-kpis-four">
+      <div class="panel-kpi"><span>تعداد قطعات</span><strong id="glassKpiPieces">۰</strong></div>
+      <div class="panel-kpi"><span>جام موردنیاز</span><strong id="glassKpiSheets">۰</strong></div>
+      <div class="panel-kpi"><span>مساحت قطعات</span><strong id="glassKpiArea">۰ مترمربع</strong></div>
+      <div class="panel-kpi"><span>بهره‌وری سطح</span><strong id="glassKpiEfficiency">۰٪</strong></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>مشخصات جام و سفارش</h3><small>ابعاد جام و قطعات برحسب میلی‌متر هستند؛ چرخش قطعه برای جاگیری بهتر مجاز است.</small></div></div>
+      <form id="glassCutForm" class="tool-form">
+        <div class="tool-form-grid">
+          <div class="panel-form-field"><label for="glassOrderName">نام سفارش</label><input class="panel-field" id="glassOrderName" required placeholder="مثلاً پروژه واحد ۱۲"></div>
+          <div class="panel-form-field"><label for="glassType">نوع شیشه</label><input class="panel-field" id="glassType" required placeholder="مثلاً دوجداره ۴-۱۲-۴"></div>
+          <div class="panel-form-field"><label for="sheetWidth">عرض جام (میلی‌متر)</label><input class="panel-field" id="sheetWidth" type="number" min="1" value="3210" required></div>
+          <div class="panel-form-field"><label for="sheetHeight">ارتفاع جام (میلی‌متر)</label><input class="panel-field" id="sheetHeight" type="number" min="1" value="2250" required></div>
+          <div class="panel-form-field"><label for="glassKerf">فاصله برش (میلی‌متر)</label><input class="panel-field" id="glassKerf" type="number" min="0" step="0.1" value="4" required></div>
+          <div class="panel-form-field"><label for="glassMargin">حاشیه ایمنی دور جام (میلی‌متر)</label><input class="panel-field" id="glassMargin" type="number" min="0" step="0.1" value="5" required></div>
+          <div class="panel-form-field tool-field-wide"><label for="glassPieces">ابعاد قطعات (عرض×ارتفاع×تعداد)</label><textarea class="panel-field" id="glassPieces" rows="4" required placeholder="۱۲۰۰×۸۰۰×۲، ۹۰۰×۶۰۰×۳، ۵۰۰×۴۰۰"></textarea><small class="panel-help">هر قطعه را با ویرگول جدا کنید. تعداد اختیاری است و اگر نوشته نشود ۱ در نظر گرفته می‌شود.</small></div>
+          <div class="panel-form-field tool-field-wide"><label for="glassNote">توضیحات</label><textarea class="panel-field" id="glassNote" rows="2" placeholder="توضیحات اختیاری سفارش"></textarea></div>
+        </div>
+        <div class="tool-actions"><button class="panel-btn primary" type="submit">محاسبه چیدمان جام‌ها</button><button class="panel-btn" id="clearGlassForm" type="button">پاک‌کردن فرم</button></div>
+      </form>
+    </section>
+    <section class="panel-card" id="glassResult" hidden>
+      <div class="panel-section-head"><div><h3>نقشه چیدمان برش شیشه</h3><small id="glassResultCaption"></small></div><button class="panel-btn primary" id="saveGlassResult" type="button">ذخیره محاسبه</button></div>
+      <div id="glassResultSummary" class="result-summary-grid"></div>
+      <div id="glassSheets" class="glass-sheets-list"></div>
+    </section>
+    <section class="panel-card">
+      <div class="panel-section-head"><div><h3>سوابق محاسبات</h3><small id="glassHistoryCount">۰ محاسبه</small></div></div>
+      <div class="panel-toolbar"><div class="panel-search-group"><input class="panel-field search" id="glassHistorySearch" placeholder="جستجو در سوابق..." aria-label="جستجو در سوابق"><button class="panel-btn primary" id="glassHistorySearchBtn" type="button">جست‌وجو</button></div></div>
+      <div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>سفارش</th><th>نوع شیشه</th><th>ابعاد جام</th><th>تعداد قطعات</th><th>تعداد جام</th><th>بهره‌وری</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="glassHistoryBody"></tbody></table></div>
+    </section>
+  </main>
+  <script src="../../js/auth.js"></script>
+  <script>if (!window.AyegAuth.requireAuth('../../login.html', ['admin'])) throw new Error('دسترسی مدیر سایت لازم است.');</script>
+  <script src="./glass-cutting.js"></script>
+</body>
+</html>

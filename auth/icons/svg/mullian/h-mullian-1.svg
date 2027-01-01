@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="419" height="416" viewBox="0 0 419 416">
+  <rect width="419" height="416" fill="#fff"/>
+
+  <!-- فریم اصلی -->
+  <path d="M9 8 H408 V408 H9 Z M40 40 V377 H377 V40 Z"
+        fill="#fff" fill-rule="evenodd"
+        stroke="#222" stroke-width="2.5"/>
+
+  <!-- فارسی بر گوشه‌های فریم -->
+  <g fill="none" stroke="#222" stroke-width="2.5">
+    <path d="M9 8 L40 40 M408 8 L377 40"/>
+    <path d="M9 408 L40 377 M408 408 L377 377"/>
+    <path d="M40 40 L49 49 M377 40 L369 49"/>
+    <path d="M40 377 L49 369 M377 377 L369 369"/>
+  </g>
+
+  <!-- شیشه بالایی -->
+  <rect x="49" y="49" width="320" height="192"
+        fill="#86d5ed" stroke="#222" stroke-width="2.5"/>
+
+  <!-- بدنه مولین افقی -->
+  <path d="M40 198 L49 191 H369 L377 198
+           V222 L369 229 H49 L40 222 Z"
+        fill="#fff" stroke="#222" stroke-width="2.5"
+        stroke-linejoin="round"/>
+
+  <!-- دو مرز موازی افقی -->
+  <g fill="none" stroke="#222" stroke-width="2.5">
+    <path d="M40 198 H377"/>
+    <path d="M40 222 H377"/>
+  </g>
+
+  <!-- شیشه پایینی -->
+  <rect x="49" y="229" width="320" height="140"
+        fill="#86d5ed" stroke="#222" stroke-width="2.5"/>
+
+</svg>

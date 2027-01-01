@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت اطلاعات پایه طراحی | عایق فیروز</title>
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/panel-design.css">
+
+  <script>try{if(localStorage.getItem('dashboard-theme')==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}</script>
+</head>
+<body class="dashboard-body panel-page">
+ <main class="panel-container">
+  <section class="panel-title">
+   <div class="panel-title-text"><h2>مدیریت اطلاعات پایه طراحی</h2><p>ایجاد، ویرایش و حذف سیستم، پروفیل، رنگ پروفیل، شیشه و یراق قابل انتخاب در طراحی</p></div>
+   <a class="panel-back" href="../dashboard.html" aria-label="بازگشت به داشبورد" title="بازگشت به داشبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+  </section>
+  <section class="panel-kpis">
+   <div class="panel-kpi"><span>سیستم‌ها</span><strong id="catalogKpiSystems">۰</strong></div>
+   <div class="panel-kpi"><span>پروفیل‌ها</span><strong id="catalogKpiProfiles">۰</strong></div>
+   <div class="panel-kpi"><span>شیشه و یراق</span><strong id="catalogKpiOther">۰</strong></div>
+  </section>
+  <section class="panel-card">
+   <div class="panel-section-head"><div><h3>فهرست اطلاعات پایه</h3><small>اطلاعات فعال این فهرست در فرم مستطیل و غیرمستطیل نمایش داده می‌شود. اطلاعات این نسخه موقت در همین مرورگر ذخیره می‌شود.</small></div><button class="panel-btn primary" id="addCatalogItem" type="button">＋ ثبت مورد جدید</button></div>
+   <div class="catalog-toolbar">
+    <div class="panel-filter-group catalog-filters" id="catalogFilters">
+     <button class="panel-btn catalog-filter is-active" data-filter="all" type="button">همه</button>
+     <button class="panel-btn catalog-filter" data-filter="system" type="button">سیستم</button>
+     <button class="panel-btn catalog-filter" data-filter="profile" type="button">پروفیل</button>
+     <button class="panel-btn catalog-filter" data-filter="profileColor" type="button">رنگ پروفیل</button>
+     <button class="panel-btn catalog-filter" data-filter="glass" type="button">شیشه</button>
+     <button class="panel-btn catalog-filter" data-filter="hardware" type="button">یراق</button>
+     <button class="panel-btn catalog-filter" data-filter="glass-hardware" type="button">شیشه و یراق</button>
+    </div>
+    <input id="catalogSearch" class="panel-field catalog-search" type="search" placeholder="جست‌وجو در نام، کد یا برند...">
+   </div>
+   <div id="catalogGrid" class="catalog-grid"><div class="catalog-empty">در حال بارگذاری اطلاعات...</div></div>
+  </section>
+ </main>
+ <div class="panel-modal catalog-modal" id="catalogModal" aria-hidden="true">
+  <section class="panel-modal-box catalog-modal-box" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+   <div class="panel-modal-head catalog-modal-head"><h3 id="catalogModalTitle">ثبت اطلاعات جدید</h3><button class="wd-3d-close-btn" id="catalogClose" type="button" aria-label="بستن">×</button></div>
+   <form id="catalogForm">
+    <div class="panel-form-grid catalog-form-grid">
+     <div class="panel-form-field"><label for="catalogType">نوع اطلاعات</label><select id="catalogType" name="type" required><option value="system">سیستم</option><option value="profile">پروفیل</option><option value="profileColor">رنگ پروفیل</option><option value="glass">شیشه</option><option value="hardware">یراق‌آلات</option></select></div>
+     <div class="panel-form-field"><label for="catalogName">نام</label><input id="catalogName" name="name" required maxlength="190"></div>
+     <div class="panel-form-field"><label for="catalogSystem">سیستم سازگار</label><select id="catalogSystem" name="system"><option value="">همه / بدون محدودیت</option></select></div>
+     <div class="panel-form-field"><label for="catalogParent">پروفیل مرتبط برای رنگ</label><select id="catalogParent" name="parentId"><option value="">بدون اتصال به پروفیل خاص</option></select></div>
+     <div class="panel-form-field"><label for="catalogBrand">برند</label><input id="catalogBrand" name="brand" maxlength="100"></div>
+     <div class="panel-form-field"><label for="catalogCode">کد کالا</label><input id="catalogCode" name="code" maxlength="100"></div>
+     <div class="panel-form-field"><label for="catalogWidth">عرض پروفیل (میلی‌متر)</label><input id="catalogWidth" name="width" type="number" min="0" step="0.1"></div>
+     <div class="panel-form-field"><label for="catalogColor">کد رنگ HEX</label><input class="catalog-color-input" id="catalogColor" name="colorHex" type="color" value="#ffffff"></div>
+     <div class="panel-form-field"><label for="catalogUnit">واحد قیمت</label><select id="catalogUnit" name="unit"><option value="عدد">عدد</option><option value="شاخه">شاخه</option><option value="متر">متر</option><option value="متر مربع">متر مربع</option><option value="کیلوگرم">کیلوگرم</option><option value="ست">ست</option></select></div>
+     <div class="panel-form-field"><label for="catalogPrice">قیمت واحد (تومان)</label><input id="catalogPrice" name="price" type="number" min="0" step="1" value="0"></div>
+     <div class="panel-form-field wide"><label for="catalogDescription">توضیحات / ترکیب / مشخصات</label><textarea id="catalogDescription" name="description" rows="2"></textarea></div>
+     <div class="panel-form-field catalog-active-field"><label for="catalogActive">فعال و قابل انتخاب در طراحی</label><input class="catalog-checkbox" id="catalogActive" name="active" type="checkbox" checked></div>
+    </div>
+    <div class="panel-modal-actions catalog-modal-actions"><button class="panel-btn primary" type="submit">ذخیره اطلاعات</button><button class="panel-btn" id="catalogCancel" type="button">انصراف</button></div>
+   </form>
+  </section>
+ </div>
+ <script src="../../js/auth.js"></script>
+ <script>if(!window.AyegAuth.requireAuth('../../login.html',['admin']))throw new Error('دسترسی مدیر سایت لازم است.');</script>
+ <script src="./catalog.js"></script>
+</body>
+</html>
